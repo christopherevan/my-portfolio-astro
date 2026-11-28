@@ -1,0 +1,42 @@
+---
+interface Props {
+	title: string;
+	/** Section number, shown as (01). */
+	index: string;
+	tag: string;
+}
+
+const { title, index, tag } = Astro.props;
+---
+
+<div class="section-head">
+	<div class="mask" data-reveal="mask"><h2 class="h1 is-display">{title}</h2></div>
+	<div class="section-head__meta">
+		<span class="section-head__index">({index})</span>
+		<span class="tag">{tag}</span>
+	</div>
+</div>
+<span class="rule" data-reveal="line" aria-hidden="true"></span>
+
+<style>
+	.section-head {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: flex-end;
+		gap: 0.75rem var(--gutter);
+		padding-bottom: 0.75rem;
+	}
+
+	.section-head__meta {
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
+		padding-bottom: 0.5rem;
+	}
+
+	.section-head__index {
+		font-size: 0.875rem;
+		font-weight: 500;
+	}
+</style>

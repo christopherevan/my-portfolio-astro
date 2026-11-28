@@ -1,0 +1,77 @@
+---
+// Minimal text intro for the portfolio: "csevan.com" expands into
+// "christopher evan" in the centre of the viewport, then glides up to land
+// directly on .header__logo before the rest of the page reveals.
+---
+
+<script is:inline>
+	// Runs before first paint so the page never flashes. Reduced motion skips the intro.
+	if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		document.documentElement.classList.add('is-loading');
+	}
+</script>
+
+<div class="name-intro" aria-hidden="true">
+	<div class="name-intro__bg"></div>
+	<div class="name-intro__word">
+		<span class="name-intro__keep">C</span><span class="name-intro__clip name-intro__add"><span class="name-intro__inner">HRI</span></span><span class="name-intro__keep">S</span><span class="name-intro__clip name-intro__add"><span class="name-intro__inner">{'TOPHER '}</span></span><span class="name-intro__keep">EVAN</span><span class="name-intro__clip name-intro__drop"><span class="name-intro__inner">.COM</span></span>
+	</div>
+</div>
+
+<style>
+	.name-intro {
+		display: none;
+	}
+
+	:global(html.is-loading) .name-intro {
+		position: fixed;
+		inset: 0;
+		z-index: 50;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		pointer-events: none;
+	}
+
+	.name-intro__bg {
+		position: absolute;
+		inset: 0;
+		background: var(--surface);
+	}
+
+	/* Matches .header__logo typography exactly so scaling down lands seamlessly. */
+	.name-intro__word {
+		position: relative;
+		z-index: 1;
+		display: inline-flex;
+		align-items: center;
+		font-family: var(--font);
+		font-size: clamp(1.5rem, 5.2vw, 4.5rem);
+		font-weight: 500;
+		line-height: 0.83;
+		letter-spacing: -0.02em;
+		text-transform: uppercase;
+		white-space: nowrap;
+		color: var(--text-primary);
+		opacity: 0;
+		will-change: transform;
+	}
+
+	.name-intro__keep,
+	.name-intro__inner {
+		display: inline-block;
+		line-height: 0.83;
+	}
+
+	.name-intro__inner {
+		white-space: pre;
+	}
+
+	.name-intro__clip {
+		display: inline-flex;
+		align-items: center;
+		overflow: hidden;
+		padding-block: 0.12em;
+		margin-block: -0.12em;
+	}
+</style>

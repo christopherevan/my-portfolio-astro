@@ -1,0 +1,82 @@
+name: Deploy
+
+# The deploy job stays off until repository variable DEPLOY_ENABLED is "true".
+# CI still runs on every push to main.
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: ci
+    if: vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies & build
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Pack static release archive
+        run: |
+          tar -C dist -czf release.tar.gz .
+          ls -lh release.tar.gz
+          sha256sum release.tar.gz
+
+      # SSH on the VPS is only reachable over Tailscale. Join the tailnet as a
+      # short-lived node tagged tag:ci, removed automatically when the job ends.
+      - name: Join the tailnet
+        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
+      # The VPS runs Tailscale SSH, letting this runner in as VPS_USER via its
+      # tailnet identity (tag:ci), so no SSH key is needed. known_hosts still
+      # pins the VPS host keys.
+      - name: Set up SSH
+        env:
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      # Stage only the static tarball and invoke the single root-owned deploy
+      # script permitted by sudoers. The deploy user cannot edit Nginx configs
+      # or write directly to /var/www/portfolio.
+      - name: Upload archive and trigger atomic deploy
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          ssh -o BatchMode=yes "$VPS_USER@$VPS_HOST" 'cat > release.tar.gz' < release.tar.gz
+          ssh -o BatchMode=yes "$VPS_USER@$VPS_HOST" sudo /usr/local/sbin/portfolio-deploy

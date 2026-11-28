@@ -1,0 +1,66 @@
+---
+import GithubIcon from "../assets/icons/github.svg";
+import GithubLightIcon from "../assets/icons/github-light.svg";
+import LinkedinIcon from "../assets/icons/linkedin.svg";
+
+interface Props {
+	name: "github" | "linkedin";
+	size?: number;
+}
+
+const { name, size = 15 } = Astro.props;
+---
+
+<span class="social-icon" style={`--icon-size: ${size}px`} aria-hidden="true">
+	{
+		name === "github" ? (
+			<>
+				<GithubIcon
+					class="social-icon__svg social-icon__svg--light"
+					width={size}
+					height={size}
+				/>
+				<GithubLightIcon
+					class="social-icon__svg social-icon__svg--dark"
+					width={size}
+					height={size}
+				/>
+			</>
+		) : (
+			<LinkedinIcon
+				class="social-icon__svg"
+				width={size}
+				height={size}
+			/>
+		)
+	}
+</span>
+
+<style>
+	.social-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex: none;
+		width: var(--icon-size);
+		height: var(--icon-size);
+	}
+
+	.social-icon__svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.social-icon__svg--dark {
+		display: none;
+	}
+
+	:global(html[data-theme="dark"]) .social-icon__svg--light {
+		display: none;
+	}
+
+	:global(html[data-theme="dark"]) .social-icon__svg--dark {
+		display: block;
+	}
+</style>

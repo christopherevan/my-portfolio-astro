@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+	<style>
+		.bg { fill: #0a0a0a; }
+		.fg { stroke: #ffffff; }
+		@media (prefers-color-scheme: dark) {
+			.bg { fill: #f2f2f2; }
+			.fg { stroke: #0a0a0a; }
+		}
+	</style>
+	<rect class="bg" width="64" height="64" rx="12" />
+	<g class="fg" stroke-width="5.8" stroke-linecap="butt" stroke-linejoin="miter">
+		<!-- Geometric C: outer left 10.1, top 16.1, bottom 47.9 -->
+		<path d="M 30.1 24.1 A 9 9 0 0 0 22 19 A 9 9 0 0 0 13 28 V 36 A 9 9 0 0 0 22 45 A 9 9 0 0 0 30.1 39.9" />
+		<!-- Geometric E: outer left 35.5, outer right 53.9 -->
+		<path d="M 53.9 19 H 38.4 V 45 H 53.9 M 38.4 32 H 51.8" />
+	</g>
+</svg>

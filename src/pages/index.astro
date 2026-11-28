@@ -1,0 +1,2880 @@
+---
+import { getImage, Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import "lenis/dist/lenis.css";
+import Layout from "../layouts/Layout.astro";
+import NameIntro from "../components/NameIntro.astro";
+import SectionHead from "../components/SectionHead.astro";
+import SocialIcon from "../components/SocialIcon.astro";
+import CaseGalleryModal, {
+	type GalleryModalProject,
+} from "../components/CaseGalleryModal.astro";
+import heroSlateImg from "../assets/images/rbp/hero-a-slate.png";
+import heroStoneImg from "../assets/images/rbp/hero-b-stone.png";
+import rbpHome from "../assets/images/rbp/home.png";
+import rbpMobile from "../assets/images/rbp/mobile-mockup.png";
+import rbpCatalogWin from "../assets/images/rbp/catalog-window.png";
+import rbpSearch from "../assets/images/rbp/search.png";
+import rbpProductWin from "../assets/images/rbp/product-window.png";
+import rbpAdminDash from "../assets/images/rbp/admin-dashboard-window.png";
+import rbpAdminAi from "../assets/images/rbp/admin-ai-window.png";
+import nirwasitaShowcase from "../assets/images/nirwasita/showcase-os-window.png";
+import nirwasitaHero from "../assets/images/nirwasita/hero.png";
+import nirwasitaCollection from "../assets/images/nirwasita/collection.png";
+import digitizerWorkspace from "../assets/images/digitizer/workspace-window.png";
+import digitizerAutodetect from "../assets/images/digitizer/autodetect-window.png";
+import digitizerTableImport from "../assets/images/digitizer/table-import-window.png";
+
+const heroLight = await getImage({
+	src: heroStoneImg,
+	width: 2000,
+	format: "webp",
+});
+const heroDark = await getImage({
+	src: heroSlateImg,
+	width: 2000,
+	format: "webp",
+});
+
+// Still to fill in: these render as visible [placeholders] until set.
+const contact = {
+	email: "csevan.dev@gmail.com",
+	emailHref: "#contact",
+	github: "https://github.com/christopherevan",
+	linkedin: "https://www.linkedin.com/in/christophere-van/",
+};
+
+// Case studies, shown in full at the top of Work. Add `gallery` to any feature to
+// enable the clickable preview strip and floating lightbox drawer.
+type GallerySlide = {
+	src: ImageMetadata;
+	title: string;
+	caption: string;
+	lead?: boolean;
+	video?: {
+		mp4: string;
+		webm?: string;
+	};
+};
+
+type Audit = {
+	label: string;
+	href: string;
+	linkText: string;
+	scores: { label: string; score: number }[];
+};
+
+type Feature = {
+	id: string;
+	label: string;
+	title: string;
+	what: string;
+	summary: string;
+	meta: { label: string; value: string }[];
+	links?: { label: string; href: string; text: string }[];
+	showcase?: {
+		src: ImageMetadata;
+		alt: string;
+		label: string;
+		video?: {
+			mp4: string;
+			webm?: string;
+		};
+		aspect?: "4/3" | "16/10";
+	};
+	gallery?: GallerySlide[];
+	stats?: { value: string; label: string }[];
+	audit?: Audit;
+	highlights?: { title: string; text: string }[];
+};
+
+const RING_R = 19;
+const RING_C = 2 * Math.PI * RING_R;
+
+const rbp: Feature = {
+	id: "rbp",
+	label: "01 — Production system",
+	title: "Roda Beltindo Perkasa",
+	what: "Catalog & ERP",
+	summary:
+		"A bilingual public catalog of 1,100+ conveyor components and the back office the sales team runs on. I’ve owned it end to end since 2023: requirements, database design, development, deployment, and the ongoing work of keeping it fast and correct.",
+	meta: [
+		{ label: "Role", value: "Full stack developer, part-time" },
+		{ label: "Period", value: "Nov 2023 — Now" },
+		{ label: "Stack", value: "Laravel 12, MySQL, Meilisearch, Cloudflare" },
+	],
+	links: [
+		{
+			label: "Live",
+			href: "https://rodabeltindoperkasa.com",
+			text: "rodabeltindoperkasa.com",
+		},
+		{
+			label: "Admin demo",
+			href: "https://demo.csevan.com",
+			text: "demo.csevan.com",
+		},
+	],
+	gallery: [
+		{
+			src: rbpHome,
+			title: "Homepage",
+			caption:
+				"Desktop storefront rendered to Cloudflare Workers KV with R2-hosted media.",
+			lead: true,
+		},
+		{
+			src: rbpMobile,
+			title: "Mobile experience",
+			caption:
+				"Responsive homepage, modular belts catalog, and product spec sheet on iPhone.",
+			lead: true,
+		},
+		{
+			src: rbpCatalogWin,
+			title: "Unified product catalog",
+			caption:
+				"1,110+ conveyor components from Modutech and Movex mapped onto one taxonomy.",
+		},
+		{
+			src: rbpSearch,
+			title: "Instant bilingual search",
+			caption:
+				"Type-ahead catalog search powered by Laravel Scout and Meilisearch.",
+		},
+		{
+			src: rbpProductWin,
+			title: "Product spec sheet",
+			caption:
+				"Guarded original technical copy, dimension tables, and one-click quote cart.",
+		},
+		{
+			src: rbpAdminDash,
+			title: "Kinetra Admin walkthrough",
+			caption:
+				"Live walkthrough of demo.csevan.com — dashboard price history, quotation pipeline, inquiries, and AI copy review.",
+			lead: true,
+			video: {
+				mp4: "/videos/kinetra-admin-demo.mp4",
+				webm: "/videos/kinetra-admin-demo.webm",
+			},
+		},
+		{
+			src: rbpAdminAi,
+			title: "AI copy review & guard",
+			caption:
+				"Human-in-the-loop review queue checking Claude-generated EN/ID product copy against fact sheets and manufacturer overlap.",
+			lead: true,
+		},
+	],
+	stats: [
+		{ value: "1,100+", label: "Products in the catalog" },
+		{ value: "2", label: "Supplier catalogs, one taxonomy" },
+		{ value: "EN / ID", label: "Every public page, both languages" },
+		{ value: "3 yrs", label: "Sole developer, since Nov 2023" },
+	],
+	audit: {
+		label: "PageSpeed Insights",
+		href: "https://pagespeed.web.dev/analysis?url=https%3A%2F%2Frodabeltindoperkasa.com%2Fen",
+		linkText: "Run live audit",
+		scores: [
+			{ label: "Performance", score: 100 },
+			{ label: "Accessibility", score: 95 },
+			{ label: "Best Practices", score: 100 },
+			{ label: "SEO", score: 100 },
+		],
+	},
+	highlights: [
+		{
+			title: "Sales back office",
+			text: "Quotations through sales orders, delivery orders, invoices and payments, with generated PDFs, inventory, customer records and an audit trail.",
+		},
+		{
+			title: "Supplier catalog pipeline",
+			text: "A crawler and parser that import two suppliers’ catalogs — products, part numbers, specs and images — into MySQL, mapped onto one product taxonomy.",
+		},
+		{
+			title: "Technical SEO & content generation",
+			text: "Claude-generated EN/ID descriptions and meta copy from closed fact sheets behind anti-duplication guards, plus Search-Console-tuned titles, reciprocal hreflang, honest-lastmod sitemaps, and JSON-LD — growing organic B2B search from zero.",
+		},
+		{
+			title: "Edge rendering, search & linking",
+			text: "Laravel renders ~2,200 bilingual pages into Cloudflare Workers KV from the sitemap’s URL source of truth, with R2-hosted AVIF media, deterministic TF-IDF related-product linking across brands, and bilingual Meilisearch type-ahead.",
+		},
+		{
+			title: "Observability, backups & testing",
+			text: "Server-Timing headers, slow-request logs, nightly R2 backups, Telegram inquiry alerts, and an automated test suite covering admin workflows, KV publishing, sitemaps, structured data, and Open Graph.",
+		},
+		{
+			title: "Sandboxed admin demo",
+			text: "Built a working replica (Kinetra Admin) in Laravel 13, Inertia, React, and TypeScript with per-visitor throwaway SQLite databases, Pest isolation tests, and hardened FrankenPHP/Docker behind Nginx.",
+		},
+	],
+};
+
+const koperasi: Feature = {
+	id: "koperasi",
+	label: "02 — System takeover",
+	title: "Koperasi IKA Ubaya",
+	what: "Core Ledger & Web",
+	summary:
+		"Took over three systems for Universitas Surabaya’s alumni cooperative ahead of go-live — a Laravel savings-and-loan back office, a WordPress site and blog, and a member SME store. Led the audit, shipped hardening fixes, and handed everything over with documentation and staff training.",
+	meta: [
+		{ label: "Role", value: "IT Lead — systems, audit & training" },
+		{ label: "Period", value: "Sep 2026 — Now" },
+		{ label: "Stack", value: "Laravel, MariaDB, DataTables, WordPress" },
+		{ label: "Scope", value: "3 systems · audit, hardening & handover" },
+	],
+	highlights: [
+		{
+			title: "Code & infrastructure audit",
+			text: "Reviewed the application code and deployment setup for security, data integrity, and reliability ahead of go-live, shipped hardening fixes, and delivered a plain-language risk report for cooperative leadership.",
+		},
+		{
+			title: "Savings, loans & ledger",
+			text: "Maintained the Laravel and MariaDB back office covering member records, savings, loans, and a double-entry accounting ledger.",
+		},
+		{
+			title: "Public site & SME e-commerce",
+			text: "Took over the cooperative’s WordPress landing page, blog, and member SME online store alongside the core back office.",
+		},
+		{
+			title: "Handover docs & staff training",
+			text: "Wrote technical and operational documentation across all three properties and trained admins on day-to-day workflows so the team can run independently.",
+		},
+	],
+};
+
+const digitizer: Feature = {
+	id: "digitizer",
+	label: "03 — Desktop ETL tool",
+	title: "Catalog Digitizer",
+	what: "PDF-to-ERP Pipeline",
+	summary:
+		"Desktop ETL application built to turn supplier PDF catalogs into structured product data for catalog schema. Combines offline computer vision, font-forensics OCR, guarded text cleanup, and a review-by-exception queue in both GUI and headless CLI modes.",
+	meta: [
+		{ label: "For", value: "Roda Beltindo Perkasa" },
+		{ label: "Year", value: "2026" },
+		{
+			label: "Stack",
+			value: "Python, PySide6, OpenCV, RapidOCR, Ollama",
+		},
+	],
+	links: [
+		{
+			label: "GitHub",
+			href: "https://github.com/christopherevan/pdf-catalog-digitizer",
+			text: "pdf-catalog-digitizer",
+		},
+	],
+	showcase: {
+		src: digitizerWorkspace,
+		alt: "Catalog Digitizer desktop workspace auto-detecting regions, transposing a specification table into SKUs, and signing off a product in the review queue",
+		label: "Workflow walkthrough — auto-detect, transpose & review",
+		aspect: "16/10",
+		video: {
+			mp4: "/videos/catalog-digitizer-demo.mp4",
+			webm: "/videos/catalog-digitizer-demo.webm",
+		},
+	},
+	gallery: [
+		{
+			src: digitizerWorkspace,
+			title: "Workflow walkthrough",
+			caption:
+				"Auto-detecting seven typed regions on a datasheet, transposing a dimension matrix into per-SKU rows, and signing off in the review queue.",
+			video: {
+				mp4: "/videos/catalog-digitizer-demo.mp4",
+				webm: "/videos/catalog-digitizer-demo.webm",
+			},
+		},
+		{
+			src: digitizerAutodetect,
+			title: "SPARTAN-inspired layout detection",
+			caption:
+				"Offline OpenCV and PDF vector heuristics classify photos, CAD drawings, tables, and text blocks with live dashed preview overlays.",
+		},
+		{
+			src: digitizerTableImport,
+			title: "Table-to-EAV import wizard",
+			caption:
+				"One-click transpose and multi-row header flattening map specification and dimension tables directly into Laravel features and per-SKU parts.",
+		},
+	],
+	highlights: [
+		{
+			title: "Layout & 3-tier table engine",
+			text: "Offline OpenCV heuristics detect photos, CAD drawings, text, and tables via a 3-tier cascade — PDF vector rules, morphological grids, and whitespace projection — plus automatic 2-page spread pairing.",
+		},
+		{
+			title: "Font forensics & OCR",
+			text: "Flags broken subsetted fonts or shifted glyphs, re-reads inverted dark table headers, and reassembles split detector boxes.",
+		},
+		{
+			title: "Guarded cleanup & local LLM",
+			text: "Deterministic wordfreq glued-word repair paired with an optional offline Ollama processing",
+		},
+		{
+			title: "Review queue & EAV export",
+			text: "PySide6 workspace and headless CLI (--auto --process) flag suspect products in a review queue, exporting cropped assets, reference PNGs, and a Laravel-ready import_manifest.json.",
+		},
+	],
+};
+
+const nirwasita: Feature = {
+	id: "nirwasita",
+	label: "04 — Landing page",
+	title: "Nirwasita",
+	what: "Jewelry Brand Launch",
+	summary:
+		"Designed and built the launch campaign landing page for Nirwasita, a Kalimaya crystal jewelry brand.",
+	meta: [
+		{ label: "Role", value: "Design & development" },
+		{ label: "Year", value: "2024" },
+		{ label: "Stack", value: "WordPress" },
+	],
+	showcase: {
+		src: nirwasitaShowcase,
+		alt: "Nirwasita campaign hero and collection screens framed in desktop OS windows",
+		label: "Campaign hero & collection",
+	},
+	gallery: [
+		{
+			src: nirwasitaHero,
+			title: "Campaign hero",
+			caption:
+				"Full-bleed editorial launch hero for Nirwasita Kalimaya crystal jewelry.",
+		},
+		{
+			src: nirwasitaCollection,
+			title: "Collection showcase",
+			caption:
+				"Split editorial product presentation highlighting signature Kalimaya pieces.",
+		},
+	],
+};
+
+const features = [rbp, koperasi, digitizer, nirwasita];
+
+// Text-only project index below the featured case studies; numbering continues after features.
+type Project = {
+	id?: string;
+	title: string;
+	year: string;
+	kind: string;
+	summary: string;
+	stack: string[];
+	gallery?: GallerySlide[];
+	href?: string;
+};
+
+const projects: Project[] = [
+	{
+		// From the thesis: "Pembuatan Aplikasi Deteksi URL Phishing Menggunakan Metode Hybrid DNN-BiLSTM".
+		title: "Phishing URL Detection",
+		year: "2026",
+		kind: "Final-year thesis",
+		summary:
+			"Chrome extension for my Universitas Surabaya thesis: fuses a lexical-feature DNN with a FastText word-embedding BiLSTM behind a Flask API (0.991 F1, 99.1% accuracy across 73,575 URLs).",
+		stack: ["Python", "TensorFlow/Keras", "FastText", "Flask"],
+	},
+	{
+		title: "Power Monitor",
+		year: "2026",
+		kind: "Hardware & IoT",
+		summary:
+			"Mains current monitor with active load shedding. An ESP32-C3 models breaker heat from a clamp sensor into a self-hosted Go/SQLite dashboard with live SSE charts and Telegram alerts, while a second board controls the AC before a trip.",
+		stack: [
+			"Go",
+			"SQLite",
+			"Linux VPS / Nginx",
+			"ESP32 / Arduino",
+			"GitHub Actions",
+		],
+	},
+	{
+		title: "Research Paper Discovery",
+		year: "2022",
+		kind: "Search tool",
+		summary:
+			"Scrapes scholarly search results into a local database and ranks them by vector similarity, with TF-IDF query expansion.",
+		stack: ["PHP", "Python", "BS4", "NLTK"],
+	},
+];
+const firstCard = features.length + 1;
+
+const galleryProjects: GalleryModalProject[] = await Promise.all(
+	[...features, ...projects]
+		.filter(
+			(
+				item,
+			): item is { id: string; title: string; gallery: GallerySlide[] } =>
+				Boolean(item.id && item.gallery?.length),
+		)
+		.map(async (item) => ({
+			id: item.id,
+			title: item.title,
+			slides: await Promise.all(
+				item.gallery.map(async (slide) => {
+					const opt = await getImage({
+						src: slide.src,
+						width: 1800,
+						format: "webp",
+					});
+					return {
+						src: opt.src,
+						width: Number(opt.attributes.width) || 1800,
+						height: Number(opt.attributes.height) || 1125,
+						title: slide.title,
+						caption: slide.caption,
+						...(slide.video ? { video: slide.video } : {}),
+					};
+				}),
+			),
+		})),
+);
+
+const capabilities = [
+	{ name: "Backend Engineering", stack: "PHP, Laravel, Go, REST APIs, Pest" },
+	{
+		name: "Database Design",
+		stack: "MySQL, MariaDB, PostgreSQL, SQLite, Meilisearch",
+	},
+	{
+		name: "Frontend & UI",
+		stack: "React, TypeScript, Inertia, Tailwind, Blade",
+	},
+	{
+		name: "Infrastructure & DevOps",
+		stack: "Linux, Nginx, Docker, Cloudflare, Tailscale, CI/CD",
+	},
+	{
+		name: "Data & Machine Learning",
+		stack: "Python, Scraping & ETL, TensorFlow, NLP, LLMs",
+	},
+	{ name: "IoT & Hardware", stack: "ESP32, Arduino, Sensors, OTA Updates" },
+];
+
+const facts = [
+	{ label: "Based in", value: "Surabaya, Indonesia" },
+	{ label: "Time zone", value: "GMT+7" },
+	{ label: "Education", value: "B.CS, Universitas Surabaya" },
+	{ label: "Languages", value: "Indonesian, English" },
+];
+
+const timeline = [
+	{
+		label: "Experience",
+		rows: [
+			{
+				when: "Sep 2026 — Now",
+				org: "Koperasi IKA Ubaya",
+				what: "IT Lead — audit, handover & go-live",
+				where: "Surabaya",
+			},
+			{
+				when: "Dec 2023 — Now",
+				org: "PT. Roda Beltindo Perkasa",
+				what: "Part-Time Full Stack Developer",
+				where: "Jakarta",
+			},
+			{
+				when: "Nov — Dec 2023",
+				org: "PT. Roda Beltindo Perkasa",
+				what: "Web Developer",
+				where: "Jakarta",
+			},
+		],
+	},
+	{
+		label: "Education",
+		rows: [
+			{
+				when: "Feb 2026",
+				org: "Universitas Surabaya",
+				what: "Computer Science, Data Science and AI — GPA 3.77",
+				where: "Surabaya",
+			},
+		],
+	},
+	{
+		label: "Certifications",
+		rows: [
+			{
+				when: "Nov 2026",
+				org: "UC Irvine",
+				what: "Programming with Google Go, 3-course specialization",
+			},
+			{
+				when: "Sep 2026",
+				org: "University of Michigan",
+				what: "Intermediate PostgreSQL",
+			},
+			{
+				when: "Jul 2026",
+				org: "SGB VA",
+				what: "Virtual Assistant Course",
+			},
+			{ when: "Apr 2026", org: "IBM", what: "Introduction to DevOps" },
+			{
+				when: "Aug 2025",
+				org: "EnglishScore",
+				what: "Professional English Certificate",
+			},
+		],
+	},
+];
+
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<Layout title="Christopher Evan — Full Stack Developer">
+	<Fragment slot="head">
+		<script is:inline>
+			// Before first paint: the visitor's saved theme, else the system's (scripts/theme.ts).
+			try {
+				const saved = localStorage.getItem("theme");
+				const dark = saved
+					? saved === "dark"
+					: matchMedia("(prefers-color-scheme: dark)").matches;
+				document.documentElement.dataset.theme = dark
+					? "dark"
+					: "light";
+			} catch {
+				document.documentElement.dataset.theme = matchMedia(
+					"(prefers-color-scheme: dark)",
+				).matches
+					? "dark"
+					: "light";
+			}
+		</script>
+	</Fragment>
+
+	<script is:inline>
+		// Before first paint: reveal targets wait out of sight until they scroll into view.
+		if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			document.documentElement.classList.add("has-reveal");
+		}
+	</script>
+
+	<NameIntro />
+
+	<div class="pf">
+		<header class="header">
+			<a class="header__logo" href="#top">
+				Christopher Evan
+			</a>
+			<nav class="header__nav" aria-label="Primary">
+				<span class="header__status">
+					<span class="header__place">
+						<span>Surabaya, ID</span>
+						<span class="header__flag" aria-hidden="true">
+							<svg
+								width="16"
+								height="11"
+								viewBox="0 0 16 11"
+								fill="none"
+							>
+								<defs>
+									<clipPath id="id-flag-clip">
+										<rect width="16" height="11" rx="1.5" />
+									</clipPath>
+								</defs>
+								<g clip-path="url(#id-flag-clip)">
+									<rect
+										width="16"
+										height="5.5"
+										fill="#CE1126"
+									/>
+									<rect
+										y="5.5"
+										width="16"
+										height="5.5"
+										fill="#FFFFFF"
+									/>
+								</g>
+								<rect
+									x="0.375"
+									y="0.375"
+									width="15.25"
+									height="10.25"
+									rx="1.25"
+									stroke="currentColor"
+									stroke-opacity="0.22"
+									stroke-width="0.75"
+								/>
+							</svg>
+						</span>
+					</span>
+					<span class="header__sep" aria-hidden="true">
+						/
+					</span>
+					<time class="header__time" data-local-time>
+						GMT+7
+					</time>
+				</span>
+				<div class="header__actions">
+					<div class="header__links">
+						<a href="#work" data-nav-link="work">
+							<span>01</span>Work
+						</a>
+						<a href="#about" data-nav-link="about">
+							<span>02</span>About
+						</a>
+						<a href="#contact" data-nav-link="contact">
+							<span>03</span>Contact
+						</a>
+					</div>
+					<span class="header__divider" aria-hidden="true"></span>
+					<button
+						class="theme-toggle"
+						type="button"
+						aria-label="Dark mode"
+						aria-pressed="false"
+						data-theme-toggle
+					>
+						<svg
+							aria-hidden="true"
+							width="15"
+							height="15"
+							viewBox="0 0 16 16"
+						>
+							<circle
+								cx="8"
+								cy="8"
+								r="6.85"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.3"
+							/>
+							<path
+								d="M8 1.15a6.85 6.85 0 0 1 0 13.7z"
+								fill="currentColor"
+							/>
+						</svg>
+					</button>
+				</div>
+			</nav>
+			<span class="header__rail" aria-hidden="true">
+				<span class="header__progress" data-scroll-progress></span>
+			</span>
+		</header>
+
+		<main>
+			<section class="intro" id="top">
+				<div class="intro__text">
+					<div class="intro__head">
+						<div class="mask">
+							<h1 class="h1 is-display">Christopher Evan</h1>
+						</div>
+						<div class="mask">
+							<p class="h2 is-secondary">Full Stack Developer</p>
+						</div>
+					</div>
+
+					<div class="intro__info">
+						<div class="mask">
+							<p class="intro__lead">
+								I build the business systems companies run on —
+								Laravel back offices, product catalogs and the
+								data underneath, and keep them fast and correct
+								in production.
+							</p>
+						</div>
+						<div class="intro__facts">
+							<div class="intro__info-line"></div>
+							<div class="mask">
+								<p class="intro__fact">
+									<span>Based in</span>Surabaya, Indonesia
+								</p>
+							</div>
+							<div class="mask">
+								<p class="intro__fact">
+									<span>Focus</span>Laravel, MySQL, business
+									systems
+								</p>
+							</div>
+							<div class="mask">
+								<p class="intro__fact">
+									<span>Currently</span>Part-time, PT. Roda
+									Beltindo Perkasa
+								</p>
+							</div>
+						</div>
+						<div class="mask">
+							<a class="link intro__cta" href="#work">
+								View selected work
+							</a>
+						</div>
+					</div>
+				</div>
+
+				<div class="intro__media">
+					<figure class="intro__hero">
+						<img
+							class="intro__hero-img intro__hero-img--light"
+							src={heroLight.src}
+							alt="PT. Roda Beltindo Perkasa homepage displayed on a studio monitor"
+							width={heroLight.attributes.width}
+							height={heroLight.attributes.height}
+							fetchpriority="high"
+						/>
+						<img
+							class="intro__hero-img intro__hero-img--dark"
+							src={heroDark.src}
+							alt="PT. Roda Beltindo Perkasa product catalog displayed on a studio monitor"
+							width={heroDark.attributes.width}
+							height={heroDark.attributes.height}
+							decoding="async"
+						/>
+						<span class="tag intro__hero-tag">
+							Featured — since 2023
+						</span>
+					</figure>
+					<div class="mask" data-reveal="mask">
+						<p class="intro__caption">
+							<span>Roda Beltindo Perkasa, catalog and ERP</span>
+							<span class="is-muted">
+								Laravel · MySQL · Cloudflare
+							</span>
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="section" id="work">
+				<SectionHead
+					title="Selected Work"
+					index="01"
+					tag={`Projects`}
+				/>
+
+				{features.map((f, index) => (
+					<article class="feature" aria-labelledby={`${f.id}-title`}>
+						{index > 0 && (
+							<span
+								class="rule feature__divider"
+								data-reveal="line"
+								aria-hidden="true"
+							/>
+						)}
+
+						<div class="feature__grid">
+							<div class="feature__aside">
+								<span class="tag">{f.label}</span>
+								<div class="feature__heading">
+									<div class="mask" data-reveal="mask">
+										<h3
+											class="feature__title is-display"
+											id={`${f.id}-title`}
+										>
+											{f.title}
+										</h3>
+									</div>
+									<div class="mask" data-reveal="mask">
+										<p class="feature__what is-secondary">
+											{f.what}
+										</p>
+									</div>
+								</div>
+
+								<dl class="feature__meta">
+									{f.meta.map((m) => (
+										<div>
+											<dt class="is-muted">{m.label}</dt>
+											<dd>{m.value}</dd>
+										</div>
+									))}
+									{f.links?.map((link) => (
+										<div>
+											<dt class="is-muted">
+												{link.label}
+											</dt>
+											<dd>
+												<a
+													class="arrow-link arrow-link--plain"
+													href={link.href}
+													target="_blank"
+													rel="noopener"
+												>
+													{link.text}
+													<svg
+														aria-hidden="true"
+														width="10"
+														height="10"
+														viewBox="0 0 10 10"
+														fill="none"
+														stroke="currentColor"
+														stroke-width="1.3"
+													>
+														<path d="M2 8L8 2M3.5 2H8V6.5" />
+													</svg>
+												</a>
+											</dd>
+										</div>
+									))}
+								</dl>
+
+								{f.gallery && f.gallery.length > 0 && (
+									<button
+										class="button feature__gallery-btn"
+										type="button"
+										data-gallery-open={f.id}
+										data-gallery-index="0"
+									>
+										<span>View screens</span>
+										<svg
+											aria-hidden="true"
+											width="10"
+											height="10"
+											viewBox="0 0 10 10"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="1.3"
+										>
+											<path d="M2 8L8 2M3.5 2H8V6.5" />
+										</svg>
+									</button>
+								)}
+							</div>
+
+							<div class="feature__main">
+								<p class="feature__summary">{f.summary}</p>
+
+								{f.stats && f.stats.length > 0 && (
+									<>
+										<span
+											class="rule feature__stats-rule"
+											data-reveal="line"
+											aria-hidden="true"
+										/>
+										<dl class="feature__stats">
+											{f.stats.map((s) => (
+												<div>
+													<dt class="is-muted">
+														{s.label}
+													</dt>
+													<dd
+														class="mask"
+														data-reveal="mask"
+													>
+														<span class="is-display">
+															{s.value}
+														</span>
+													</dd>
+												</div>
+											))}
+										</dl>
+									</>
+								)}
+
+								{f.audit && (
+									<div class="feature__audit">
+										<span
+											class="rule feature__item-rule"
+											data-reveal="line"
+											aria-hidden="true"
+										/>
+										<div class="feature__audit-head">
+											<span class="feature__audit-label is-muted">
+												<span
+													class="feature__audit-dot"
+													aria-hidden="true"
+												/>
+												{f.audit.label}
+											</span>
+											<a
+												class="arrow-link arrow-link--plain feature__audit-link is-muted"
+												href={f.audit.href}
+												target="_blank"
+												rel="noopener"
+											>
+												{f.audit.linkText}
+												<svg
+													aria-hidden="true"
+													width="10"
+													height="10"
+													viewBox="0 0 10 10"
+													fill="none"
+													stroke="currentColor"
+													stroke-width="1.3"
+												>
+													<path d="M2 8L8 2M3.5 2H8V6.5" />
+												</svg>
+											</a>
+										</div>
+										<ul class="feature__audit-list">
+											{f.audit.scores.map((item) => {
+												const offset =
+													RING_C *
+													(1 - item.score / 100);
+												return (
+													<li class="feature__score">
+														<span
+															class="feature__ring"
+															data-reveal="ring"
+															aria-hidden="true"
+														>
+															<svg
+																width="44"
+																height="44"
+																viewBox="0 0 44 44"
+																fill="none"
+															>
+																<circle
+																	class="feature__ring-track"
+																	cx="22"
+																	cy="22"
+																	r={RING_R}
+																	stroke-width="1.6"
+																/>
+																<circle
+																	class="feature__ring-arc"
+																	cx="22"
+																	cy="22"
+																	r={RING_R}
+																	stroke-width="1.8"
+																	transform="rotate(-90 22 22)"
+																	style={`--ring-c: ${RING_C.toFixed(2)}; --ring-offset: ${offset.toFixed(2)};`}
+																/>
+															</svg>
+															<span class="feature__ring-value">
+																{item.score}
+															</span>
+														</span>
+														<span class="feature__score-label is-muted">
+															<span class="sr-only">
+																{item.score} out
+																of 100 —{" "}
+															</span>
+															{item.label}
+														</span>
+													</li>
+												);
+											})}
+										</ul>
+									</div>
+								)}
+
+								{f.highlights && f.highlights.length > 0 && (
+									<ol class="feature__highlights">
+										{f.highlights.map((h, i) => (
+											<li>
+												<span
+													class="rule feature__item-rule"
+													data-reveal="line"
+													aria-hidden="true"
+												/>
+												<p class="feature__highlight-title">
+													<span class="is-muted">
+														{pad(i + 1)}
+													</span>
+													{h.title}
+												</p>
+												<p class="is-muted">{h.text}</p>
+											</li>
+										))}
+									</ol>
+								)}
+
+								{f.showcase &&
+									(() => {
+										const showcasePoster =
+											galleryProjects.find(
+												(p) => p.id === f.id,
+											)?.slides[0]?.src;
+										return (
+											<button
+												class="feature__showcase"
+												type="button"
+												data-gallery-open={f.id}
+												data-gallery-index="0"
+												aria-label={`Open ${f.title} gallery`}
+											>
+												<span
+													class:list={[
+														"feature__preview-media",
+														"feature__showcase-media",
+														{
+															"feature__showcase-media--wide":
+																f.showcase
+																	.aspect ===
+																"16/10",
+														},
+													]}
+													data-reveal="image"
+												>
+													{f.showcase.video ? (
+														<video
+															class="feature__preview-video"
+															muted
+															loop
+															playsinline
+															preload="metadata"
+															poster={
+																showcasePoster
+															}
+															width={
+																f.showcase.src
+																	.width
+															}
+															height={
+																f.showcase.src
+																	.height
+															}
+															data-preview-video
+															aria-label={
+																f.showcase.alt
+															}
+														>
+															{f.showcase.video
+																.webm && (
+																<source
+																	src={
+																		f
+																			.showcase
+																			.video
+																			.webm
+																	}
+																	type="video/webm"
+																/>
+															)}
+															<source
+																src={
+																	f.showcase
+																		.video
+																		.mp4
+																}
+																type="video/mp4"
+															/>
+														</video>
+													) : (
+														<Image
+															src={f.showcase.src}
+															widths={[
+																640, 1000, 1600,
+															]}
+															sizes="(max-width: 767px) 100vw, 58vw"
+															alt={f.showcase.alt}
+															loading="lazy"
+														/>
+													)}
+												</span>
+												<span class="feature__preview-bar">
+													<span>
+														{f.showcase.label}
+													</span>
+													<span
+														class="feature__preview-cta is-muted"
+														aria-hidden="true"
+													>
+														{f.showcase.video
+															? "Watch"
+															: "View"}{" "}
+														{f.gallery
+															? pad(
+																	f.gallery
+																		.length,
+																)
+															: ""}
+														<svg
+															width="9"
+															height="9"
+															viewBox="0 0 10 10"
+															fill="none"
+															stroke="currentColor"
+															stroke-width="1.3"
+														>
+															<path d="M2 8L8 2M3.5 2H8V6.5" />
+														</svg>
+													</span>
+												</span>
+											</button>
+										);
+									})()}
+							</div>
+						</div>
+
+						{f.gallery && f.gallery.length > 0 && !f.showcase && (
+							<div class="feature__previews">
+								{f.gallery.map((slide, i) => {
+									const isLead = Boolean(slide.lead);
+									const modalSlide = galleryProjects.find(
+										(p) => p.id === f.id,
+									)?.slides[i];
+									return (
+										<button
+											class:list={[
+												"feature__preview",
+												{
+													"feature__preview--lead":
+														isLead,
+												},
+											]}
+											type="button"
+											data-gallery-open={f.id}
+											data-gallery-index={i}
+											aria-label={`Open ${f.title} gallery at ${slide.title}`}
+										>
+											<span
+												class="feature__preview-media"
+												data-reveal="image"
+											>
+												{slide.video ? (
+													<video
+														class="feature__preview-video"
+														muted
+														loop
+														playsinline
+														preload="metadata"
+														poster={modalSlide?.src}
+														width={slide.src.width}
+														height={
+															slide.src.height
+														}
+														data-preview-video
+														aria-label={`${f.title} — ${slide.title}`}
+													>
+														{slide.video.webm && (
+															<source
+																src={
+																	slide.video
+																		.webm
+																}
+																type="video/webm"
+															/>
+														)}
+														<source
+															src={
+																slide.video.mp4
+															}
+															type="video/mp4"
+														/>
+													</video>
+												) : (
+													<Image
+														src={slide.src}
+														widths={
+															isLead
+																? [
+																		640,
+																		1000,
+																		1440,
+																	]
+																: [
+																		480,
+																		800,
+																		1100,
+																	]
+														}
+														sizes={
+															isLead
+																? "(max-width: 767px) 100vw, 48vw"
+																: "(max-width: 767px) 100vw, 32vw"
+														}
+														alt={`${f.title} — ${slide.title}`}
+														loading="lazy"
+													/>
+												)}
+											</span>
+											<span class="feature__preview-bar">
+												<span>
+													<span class="is-muted">
+														{pad(i + 1)}
+													</span>
+													{slide.title}
+												</span>
+												<span
+													class="feature__preview-cta is-muted"
+													aria-hidden="true"
+												>
+													{slide.video
+														? "Watch"
+														: "View"}
+													<svg
+														width="9"
+														height="9"
+														viewBox="0 0 10 10"
+														fill="none"
+														stroke="currentColor"
+														stroke-width="1.3"
+													>
+														<path d="M2 8L8 2M3.5 2H8V6.5" />
+													</svg>
+												</span>
+											</span>
+										</button>
+									);
+								})}
+							</div>
+						)}
+					</article>
+				))}
+
+				<div class="more">
+					<span
+						class="rule more__divider"
+						data-reveal="line"
+						aria-hidden="true"
+					/>
+					<div class="more__grid">
+						<div class="more__aside">
+							<!-- <span class="tag">
+								{`${pad(firstCard)}–${pad(features.length + projects.length)} — Index`}
+							</span> -->
+							<div class="mask" data-reveal="mask">
+								<h3 class="more__heading is-display">
+									More work
+								</h3>
+							</div>
+							<p class="more__note is-muted">
+								Thesis research, IoT hardware, and earlier
+								builds.
+							</p>
+						</div>
+
+						<ol class="more__list">
+							{projects.map((p, i) => {
+								const hasGallery = Boolean(
+									p.id && p.gallery?.length,
+								);
+								return (
+									<li class="more__item">
+										{i > 0 && (
+											<span
+												class="rule more__rule"
+												data-reveal="line"
+												aria-hidden="true"
+											/>
+										)}
+										<div class="more__row">
+											<span class="more__num is-muted">
+												{pad(i + firstCard)}
+											</span>
+											<div class="more__content">
+												<div class="more__head">
+													<div
+														class="mask"
+														data-reveal="mask"
+													>
+														<h3 class="more__title">
+															{p.title}
+														</h3>
+													</div>
+													<span class="more__kind is-muted">
+														{p.kind}
+													</span>
+												</div>
+												<p class="more__summary is-muted">
+													{p.summary}
+												</p>
+												<div class="more__foot">
+													<p class="more__stack is-muted">
+														{p.stack.join(" · ")}
+													</p>
+													{hasGallery && (
+														<button
+															class="more__action arrow-link arrow-link--plain"
+															type="button"
+															data-gallery-open={
+																p.id
+															}
+															data-gallery-index="0"
+														>
+															View screens
+															<span class="more__action-count is-muted">
+																{pad(
+																	p.gallery!
+																		.length,
+																)}
+															</span>
+															<svg
+																aria-hidden="true"
+																width="10"
+																height="10"
+																viewBox="0 0 10 10"
+																fill="none"
+																stroke="currentColor"
+																stroke-width="1.3"
+															>
+																<path d="M2 8L8 2M3.5 2H8V6.5" />
+															</svg>
+														</button>
+													)}
+													{p.href && (
+														<a
+															class="more__action arrow-link arrow-link--plain"
+															href={p.href}
+															target="_blank"
+															rel="noopener"
+														>
+															Visit
+															<svg
+																aria-hidden="true"
+																width="10"
+																height="10"
+																viewBox="0 0 10 10"
+																fill="none"
+																stroke="currentColor"
+																stroke-width="1.3"
+															>
+																<path d="M2 8L8 2M3.5 2H8V6.5" />
+															</svg>
+														</a>
+													)}
+												</div>
+											</div>
+											<span class="more__year is-muted">
+												{p.year}
+											</span>
+										</div>
+									</li>
+								);
+							})}
+						</ol>
+					</div>
+				</div>
+			</section>
+
+			<section class="section" id="capabilities">
+				<SectionHead title="Capabilities" index="02" tag="Stack" />
+				<ul class="caps">
+					{capabilities.map((c, i) => (
+						<li class="cap">
+							<div class="cap__row">
+								<span class="cap__index">{pad(i + 1)}</span>
+								<div class="mask" data-reveal="mask">
+									<span class="cap__name">{c.name}</span>
+								</div>
+								<span class="cap__stack is-muted">
+									{c.stack}
+								</span>
+							</div>
+							<span
+								class="rule"
+								data-reveal="line"
+								aria-hidden="true"
+							/>
+						</li>
+					))}
+				</ul>
+			</section>
+
+			<section class="section" id="about">
+				<SectionHead title="About" index="03" tag="Profile" />
+				<div class="about">
+					<div class="about__aside">
+						<p class="about__lead">
+							Full stack developer in Surabaya, building business
+							systems with Laravel.
+						</p>
+						<div class="about__links">
+							<a class="link arrow-link" href={contact.github}>
+								<SocialIcon name="github" size={15} />
+								GitHub
+								<svg
+									aria-hidden="true"
+									width="10"
+									height="10"
+									viewBox="0 0 10 10"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.3"
+								>
+									<path d="M2 8L8 2M3.5 2H8V6.5" />
+								</svg>
+							</a>
+							<a class="link arrow-link" href={contact.linkedin}>
+								<SocialIcon name="linkedin" size={15} />
+								LinkedIn
+								<svg
+									aria-hidden="true"
+									width="10"
+									height="10"
+									viewBox="0 0 10 10"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.3"
+								>
+									<path d="M2 8L8 2M3.5 2H8V6.5" />
+								</svg>
+							</a>
+						</div>
+					</div>
+					<div class="about__main">
+						<p class="about__statement">
+							I build the software a business actually runs on.{" "}
+							<span class="is-secondary">
+								For three years I’ve been the sole developer
+								behind a distributor’s catalog and back office —
+								gathering requirements, designing the database,
+								shipping, and staying on call for what comes
+								next. I care about data that stays consistent,
+								pages that load fast, and explaining technical
+								decisions in plain language.
+							</span>
+						</p>
+						<span
+							class="rule about__rule"
+							data-reveal="line"
+							aria-hidden="true"
+						></span>
+						<dl class="about__facts">
+							{facts.map((f) => (
+								<div>
+									<dt>{f.label}</dt>
+									<dd>{f.value}</dd>
+								</div>
+							))}
+						</dl>
+					</div>
+				</div>
+
+				{timeline.map((block) => (
+					<div class="timeline">
+						<span class="tag">{block.label}</span>
+						<div class="timeline__list">
+							<span
+								class="rule"
+								data-reveal="line"
+								aria-hidden="true"
+							/>
+							<ul>
+								{block.rows.map((r) => (
+									<li>
+										<div class="timeline__row">
+											<span class="timeline__when is-muted">
+												{r.when}
+											</span>
+											<span class="timeline__org">
+												{r.org}
+											</span>
+											<span class="timeline__what">
+												{r.what}
+											</span>
+											<span class="timeline__where is-muted">
+												{"where" in r ? r.where : ""}
+											</span>
+										</div>
+										<span
+											class="rule"
+											data-reveal="line"
+											aria-hidden="true"
+										/>
+									</li>
+								))}
+							</ul>
+						</div>
+					</div>
+				))}
+			</section>
+		</main>
+
+		<footer class="footer" id="contact">
+			<div class="mask" data-reveal="mask">
+				<h2 class="h1 is-display">Have a project in mind?</h2>
+			</div>
+			<div class="mask" data-reveal="mask">
+				<p class="h2 is-secondary">Let’s build it properly.</p>
+			</div>
+			<div class="footer__cta">
+				<a class="button" href={contact.emailHref}>
+					{contact.email}
+				</a>
+			</div>
+
+			<span
+				class="rule footer__rule"
+				data-reveal="line"
+				aria-hidden="true"
+			></span>
+			<div class="footer__cols">
+				<div>
+					<p class="footer__label">Say hello</p>
+					<p>
+						Freelance projects and full-time roles. Working from
+						Surabaya, GMT+7.
+					</p>
+				</div>
+				<div>
+					<p class="footer__label">Elsewhere</p>
+					<ul class="footer__socials">
+						<li>
+							<a
+								class="footer__social-link"
+								href={contact.github}
+							>
+								<SocialIcon name="github" size={14} />
+								<span>GitHub</span>
+							</a>
+						</li>
+						<li>
+							<a
+								class="footer__social-link"
+								href={contact.linkedin}
+							>
+								<SocialIcon name="linkedin" size={14} />
+								<span>LinkedIn</span>
+							</a>
+						</li>
+					</ul>
+				</div>
+				<div>
+					<p class="footer__label">Menu</p>
+					<p>
+						<a href="#work">Work</a>
+						<br />
+						<a href="#about">About</a>
+						<br />
+						<a href="#contact">Contact</a>
+					</p>
+				</div>
+				<div>
+					<p class="footer__label"></p>
+					<p>Built with Astro.</p>
+				</div>
+			</div>
+			<div
+				class="mask footer__mark"
+				data-reveal="mask"
+				aria-hidden="true"
+			>
+				<p>Christopher Evan</p>
+			</div>
+			<div class="footer__base">
+				<span>© 2026 Christopher Evan</span>
+				<a class="link" href="#top">
+					Back to top
+				</a>
+			</div>
+		</footer>
+	</div>
+
+	<CaseGalleryModal projects={galleryProjects} />
+</Layout>
+
+<script>
+	import "../scripts/portfolio-intro";
+	import "../scripts/header";
+	import "../scripts/reveal";
+	import "../scripts/theme";
+	import "../scripts/case-gallery";
+</script>
+
+<style>
+	.pf {
+		/* A touch darker than the index's greys so large grey type keeps 3:1 and small
+		   grey text 4.5:1 on white. --faint is decoration only (dot, placeholder numbers). */
+		--text-secondary: #949494;
+		--text-muted: #757575;
+		--faint: #e0e0e0;
+		--audit-accent: #15803d;
+	}
+
+	/* The same contrast targets on near-black. */
+	:global(html[data-theme="dark"]) .pf {
+		--text-secondary: #6b6b6b;
+		--text-muted: #8a8a8a;
+		--faint: #2a2a2a;
+		--audit-accent: #34d399;
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.is-muted {
+		color: var(--text-muted);
+	}
+
+	/* Same descender room for the big Inter Tight lines (see .mask > .is-display). */
+	.mask > .h2,
+	.mask > .feature__what,
+	.mask > .cap__name {
+		padding-bottom: 0.12em;
+	}
+
+	/* Header: architectural 5 / 7 bar locked to the page grid, with scroll hairline. */
+	.header {
+		position: sticky;
+		top: 0;
+		z-index: 40;
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		align-items: center;
+		gap: var(--gutter);
+		padding: 0.9375rem var(--gutter);
+		background: color-mix(in srgb, var(--surface) 84%, transparent);
+		-webkit-backdrop-filter: blur(14px);
+		backdrop-filter: blur(14px);
+		transition: padding 0.35s var(--ease-sharp);
+	}
+
+	.header.is-scrolled {
+		padding-top: 0.6875rem;
+		padding-bottom: 0.6875rem;
+	}
+
+	.header__logo {
+		grid-column: span 5;
+		justify-self: start;
+		font-size: 1.625rem;
+		font-weight: 500;
+		line-height: 0.83;
+		letter-spacing: -0.02em;
+		text-transform: uppercase;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.header__nav {
+		grid-column: span 7;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+		font-size: 0.9375rem;
+	}
+
+	.header__status {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.375rem 0;
+		color: var(--text-muted);
+		font-size: 0.8125rem;
+		letter-spacing: -0.005em;
+		white-space: nowrap;
+		cursor: default;
+		transition: color 0.25s;
+	}
+
+	.header__status:hover {
+		color: var(--text-primary);
+	}
+
+	.header__place {
+		display: inline-flex;
+		align-items: center;
+	}
+
+	.header__flag {
+		display: inline-flex;
+		align-items: center;
+		width: 0;
+		margin-left: 0;
+		overflow: hidden;
+		transition:
+			width 0.42s var(--ease-sharp),
+			margin-left 0.42s var(--ease-sharp);
+	}
+
+	.header__flag svg {
+		flex: none;
+		display: block;
+		transform: translateX(-6px) scale(0.9);
+		opacity: 0;
+		transition:
+			transform 0.42s var(--ease-sharp),
+			opacity 0.28s var(--ease-in-out);
+	}
+
+	.header__status:hover .header__flag {
+		width: 16px;
+		margin-left: 0.375rem;
+	}
+
+	.header__status:hover .header__flag svg {
+		transform: translateX(0) scale(1);
+		opacity: 1;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.header__flag,
+		.header__flag svg {
+			transition: none;
+		}
+	}
+
+	.header__sep {
+		color: var(--faint);
+	}
+
+	.header__time {
+		font-variant-numeric: tabular-nums;
+	}
+
+	.header__actions {
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
+		margin-left: auto;
+	}
+
+	.header__links {
+		display: flex;
+		align-items: center;
+		gap: 1.75rem;
+	}
+
+	.header__links a {
+		position: relative;
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.375rem;
+		padding: 0.375rem 0;
+		text-decoration: none;
+		color: var(--text-muted);
+		transition: color 0.2s;
+	}
+
+	.header__links a span {
+		font-size: 0.75rem;
+		font-variant-numeric: tabular-nums;
+		opacity: 0.7;
+	}
+
+	.header__links a::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 1px;
+		background: var(--text-primary);
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 0.35s var(--ease-sharp);
+	}
+
+	.header__links a:hover,
+	.header__links a.is-active {
+		color: var(--text-primary);
+	}
+
+	.header__links a:hover::after,
+	.header__links a.is-active::after {
+		transform: scaleX(1);
+	}
+
+	.header__divider {
+		flex: none;
+		width: 1px;
+		height: 1rem;
+		background: var(--faint);
+	}
+
+	/* Half-filled disc; it turns over when the theme flips. */
+	.theme-toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2rem;
+		height: 2rem;
+		margin: 0;
+		padding: 0;
+		border: 1px solid var(--faint);
+		border-radius: 0.25rem;
+		background: none;
+		color: inherit;
+		cursor: pointer;
+		transition:
+			border-color 0.2s,
+			background-color 0.2s;
+	}
+
+	.theme-toggle:hover {
+		border-color: var(--border);
+		background: var(--surface-muted);
+	}
+
+	.theme-toggle svg {
+		transition: transform 0.6s var(--ease-sharp);
+	}
+
+	:global(html[data-theme="dark"]) .theme-toggle svg {
+		transform: rotate(180deg);
+	}
+
+	.header__rail {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 1px;
+		background: var(--faint);
+		pointer-events: none;
+	}
+
+	.header__progress {
+		display: block;
+		width: 100%;
+		height: 100%;
+		background: var(--border);
+		transform: scaleX(0);
+		transform-origin: left;
+		will-change: transform;
+	}
+
+	/* Intro: copy on 5 columns, the hero image on 7. */
+	.intro {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: 3rem var(--gutter);
+		padding: 1.75rem var(--gutter) 0;
+	}
+
+	.intro__text {
+		grid-column: span 5;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 3rem;
+	}
+
+	.intro__info {
+		display: flex;
+		flex-direction: column;
+		gap: 1.75rem;
+	}
+
+	.intro__lead {
+		max-width: 32ch;
+		font-size: 1.25rem;
+		line-height: 1.3;
+		letter-spacing: -0.01em;
+	}
+
+	.intro__facts {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 0.375rem;
+		padding-top: 0.875rem;
+		font-size: 1.25rem;
+		letter-spacing: -0.01em;
+	}
+
+	/* Drawn by scaleX from the centre instead of using a real border. */
+	.intro__info-line {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 1px;
+		background: var(--border);
+		transform-origin: center;
+	}
+
+	.intro__fact {
+		display: flex;
+		gap: var(--gutter);
+	}
+
+	.intro__fact span {
+		flex: 0 0 6.5rem;
+		color: var(--text-muted);
+	}
+
+	.intro__cta {
+		display: inline-block;
+		padding: 0.75rem 0;
+	}
+
+	.intro__media {
+		grid-column: span 7;
+	}
+
+	.intro__hero {
+		position: relative;
+		margin: 0;
+	}
+
+	.intro__hero-img {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+
+	/* Both variants stay preloaded; swapping is instant so View Transitions wipe cleanly. */
+	.intro__hero-img--dark {
+		position: absolute;
+		inset: 0;
+		height: 100%;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	:global(html[data-theme="dark"]) .intro__hero-img--light {
+		opacity: 0;
+	}
+
+	:global(html[data-theme="dark"]) .intro__hero-img--dark {
+		opacity: 1;
+	}
+
+	.intro__hero-tag {
+		position: absolute;
+		top: 0.75rem;
+		left: 0.75rem;
+		z-index: 1;
+	}
+
+	.intro__caption {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.25rem var(--gutter);
+		margin-top: 0.625rem;
+		font-size: 0.875rem;
+	}
+
+	.section {
+		padding: 8.75rem var(--gutter) 0;
+	}
+
+	/* Case studies: locked to the page's 5 / 7 editorial spine. */
+	.feature {
+		padding-top: 1.5rem;
+	}
+
+	.feature + .feature {
+		margin-top: 7.5rem;
+		padding-top: 0;
+	}
+
+	.feature__divider {
+		margin-bottom: 2.5rem;
+	}
+
+	.feature__grid {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		align-items: start;
+		gap: 2.5rem var(--gutter);
+	}
+
+	.feature__aside {
+		grid-column: span 5;
+		position: sticky;
+		top: 5.25rem;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1.5rem;
+		padding-right: clamp(0rem, 2.5vw, 2.5rem);
+	}
+
+	.feature__heading {
+		align-self: stretch;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+
+	.feature__title {
+		font-size: clamp(2.25rem, 3.3vw, 3.5rem);
+		line-height: 1;
+	}
+
+	.feature__what {
+		font-size: clamp(2.25rem, 3.3vw, 3.5rem);
+		line-height: 0.95;
+		letter-spacing: -0.03em;
+	}
+
+	.feature__meta {
+		align-self: stretch;
+		max-width: 28rem;
+		margin: 0.5rem 0 0;
+		border-top: 1px solid var(--faint);
+	}
+
+	.feature__meta > div {
+		display: grid;
+		grid-template-columns: 5.25rem minmax(0, 1fr);
+		align-items: baseline;
+		gap: 0.25rem var(--gutter);
+		padding: 0.625rem 0;
+		border-bottom: 1px solid var(--faint);
+	}
+
+	.feature__meta dt {
+		font-size: 0.8125rem;
+		font-weight: 500;
+	}
+
+	.feature__meta dd {
+		margin: 0;
+		font-size: 0.9375rem;
+		line-height: 1.35;
+		letter-spacing: -0.01em;
+	}
+
+	.about__facts dt {
+		margin-bottom: 0.375rem;
+		font-size: 0.875rem;
+		font-weight: 500;
+	}
+
+	.about__facts dd {
+		margin: 0;
+		font-size: 1.25rem;
+		letter-spacing: -0.01em;
+	}
+
+	.feature__main {
+		grid-column: span 7;
+	}
+
+	.feature__summary {
+		max-width: 52ch;
+		font-size: clamp(1.25rem, 1.5vw, 1.5rem);
+		line-height: 1.35;
+		letter-spacing: -0.015em;
+	}
+
+	.feature__stats-rule {
+		margin-top: 3rem;
+	}
+
+	.feature__stats {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 1.5rem var(--gutter);
+		margin: 0;
+		padding-top: 1rem;
+	}
+
+	.feature__stats dt {
+		font-size: 0.8125rem;
+		line-height: 1.3;
+	}
+
+	.feature__stats dd {
+		margin: 0.5rem 0 0;
+		font-size: clamp(1.875rem, 2.5vw, 2.75rem);
+		line-height: 1;
+	}
+
+	/* Lighthouse / PageSpeed audit bar aligned to the 4-col stats grid. */
+	.feature__audit {
+		margin-top: 2.25rem;
+	}
+
+	.feature__audit-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-top: 0.875rem;
+		font-size: 0.8125rem;
+	}
+
+	.feature__audit-label {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-weight: 500;
+	}
+
+	.feature__audit-dot {
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--audit-accent);
+	}
+
+	.feature__audit-link {
+		text-decoration: none;
+		transition: color 0.2s;
+	}
+
+	.feature__audit-link:hover {
+		color: var(--text-primary);
+		text-decoration: underline;
+	}
+
+	.feature__audit-list {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 1.25rem var(--gutter);
+		margin: 1.125rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.feature__score {
+		display: flex;
+		align-items: center;
+		gap: 0.625rem;
+		min-width: 0;
+	}
+
+	.feature__ring {
+		position: relative;
+		flex: none;
+		display: inline-grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+	}
+
+	.feature__ring svg {
+		display: block;
+	}
+
+	.feature__ring-track {
+		stroke: var(--faint);
+	}
+
+	.feature__ring-arc {
+		stroke: var(--audit-accent);
+		stroke-dasharray: var(--ring-c);
+		stroke-dashoffset: var(--ring-offset);
+		stroke-linecap: round;
+		transition: stroke-dashoffset 1.1s var(--ease-sharp);
+		transition-delay: inherit;
+	}
+
+	:global(html.has-reveal)
+		.feature__ring[data-reveal="ring"]:not(.is-in)
+		.feature__ring-arc {
+		stroke-dashoffset: var(--ring-c);
+	}
+
+	.feature__ring-value {
+		position: absolute;
+		font-size: 0.8125rem;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		letter-spacing: -0.02em;
+		line-height: 1;
+	}
+
+	.feature__score-label {
+		font-size: 0.8125rem;
+		line-height: 1.25;
+	}
+
+	.feature__highlights {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 2.25rem 2rem;
+		margin: 3rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.feature__item-rule {
+		background: var(--faint);
+	}
+
+	.feature__highlights li > p:last-child {
+		max-width: 42ch;
+		margin-top: 0.5rem;
+		font-size: 0.9375rem;
+		line-height: 1.5;
+	}
+
+	.feature__highlight-title {
+		padding-top: 0.875rem;
+		font-size: 1.125rem;
+		font-weight: 500;
+		letter-spacing: -0.01em;
+	}
+
+	.feature__highlight-title span {
+		margin-right: 0.625rem;
+		font-weight: 400;
+	}
+
+	.feature__gallery-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		border: 0;
+		font-family: inherit;
+		cursor: pointer;
+	}
+
+	.feature__gallery-count {
+		opacity: 0.6;
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* Clickable 16:10 screenshot preview grid: 2 lead cards (6+6) + 3 cards (4+4+4). */
+	.feature__previews {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: 1.5rem var(--gutter);
+		margin: 3.5rem 0 0;
+	}
+
+	.feature__preview {
+		grid-column: span 4;
+		display: flex;
+		flex-direction: column;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
+	}
+
+	.feature__preview--lead {
+		grid-column: span 6;
+	}
+
+	.feature__preview-media {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		overflow: hidden;
+		border-radius: 0.25rem;
+		border: 1px solid var(--faint);
+		background: var(--surface-muted);
+	}
+
+	.feature__preview-media :global(img),
+	.feature__preview-media video {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+	}
+
+	.feature__preview:hover .feature__preview-media :global(img),
+	.feature__preview:hover .feature__preview-media video {
+		transform: scale(1.025);
+	}
+
+	.feature__preview-bar {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 0.75rem;
+		padding-top: 0.625rem;
+		font-size: 0.875rem;
+	}
+
+	.feature__preview-bar > span:first-child span {
+		margin-right: 0.5rem;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.feature__preview-cta {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		white-space: nowrap;
+		opacity: 0.65;
+		transition:
+			opacity 0.2s,
+			color 0.2s;
+	}
+
+	.feature__preview:hover .feature__preview-cta,
+	.feature__showcase:hover .feature__preview-cta {
+		opacity: 1;
+		color: var(--text-primary);
+	}
+
+	.feature__showcase {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		margin-top: 2rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
+	}
+
+	.feature__highlights + .feature__showcase {
+		margin-top: 2.75rem;
+	}
+
+	.feature__showcase-media {
+		aspect-ratio: 4 / 3;
+	}
+
+	.feature__showcase-media--wide {
+		aspect-ratio: 16 / 10;
+	}
+
+	.feature__showcase:hover .feature__preview-media :global(img),
+	.feature__showcase:hover .feature__preview-media video {
+		transform: scale(1.025);
+	}
+
+	/* More work: text-only Swiss project index locked to the 5 / 7 editorial spine. */
+	.more {
+		margin-top: 7.5rem;
+	}
+
+	.more__divider {
+		margin-bottom: 2.5rem;
+	}
+
+	.more__grid {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		align-items: start;
+		gap: 2.5rem var(--gutter);
+	}
+
+	.more__aside {
+		grid-column: span 5;
+		position: sticky;
+		top: 5.25rem;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1.25rem;
+		padding-right: clamp(0rem, 2.5vw, 2.5rem);
+	}
+
+	.more__heading {
+		font-size: clamp(2rem, 2.9vw, 3rem);
+		line-height: 1;
+	}
+
+	.more__note {
+		max-width: 26ch;
+		font-size: 1rem;
+		line-height: 1.5;
+	}
+
+	.more__list {
+		grid-column: span 7;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.more__rule {
+		background: var(--faint);
+	}
+
+	.more__row {
+		display: grid;
+		grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+		align-items: baseline;
+		gap: 0.5rem var(--gutter);
+		padding: 1.75rem 0;
+	}
+
+	.more__item:first-child .more__row {
+		padding-top: 0;
+	}
+
+	.more__item:last-child .more__row {
+		padding-bottom: 0;
+	}
+
+	.more__num,
+	.more__year {
+		font-size: 0.875rem;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.more__year {
+		text-align: right;
+	}
+
+	.more__content {
+		min-width: 0;
+	}
+
+	.more__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25rem 0.875rem;
+	}
+
+	.more__title {
+		font-size: clamp(1.25rem, 1.55vw, 1.5rem);
+		font-weight: 500;
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+	}
+
+	.more__kind {
+		font-size: 0.875rem;
+	}
+
+	.more__summary {
+		max-width: 56ch;
+		margin-top: 0.5rem;
+		font-size: 0.9375rem;
+		line-height: 1.55;
+	}
+
+	.more__foot {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem 1.5rem;
+		margin-top: 0.875rem;
+		font-size: 0.8125rem;
+	}
+
+	.more__stack {
+		letter-spacing: 0.005em;
+	}
+
+	.more__action {
+		border: 0;
+		background: none;
+		color: var(--text-primary);
+		font: inherit;
+		font-weight: 500;
+		cursor: pointer;
+		text-decoration: none;
+	}
+
+	.more__action:hover {
+		text-decoration: underline;
+	}
+
+	.more__action-count {
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* Capabilities: the index's big centred list, grey until hovered. */
+	.caps {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.cap__row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+		align-items: center;
+		gap: var(--gutter);
+		padding: 0.5rem 0;
+	}
+
+	.cap__index {
+		font-size: 0.875rem;
+		font-weight: 500;
+	}
+
+	.cap__name {
+		color: var(--text-secondary);
+		font-size: clamp(2rem, 4.15vw, 3.75rem);
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+		text-align: center;
+		transition: color 0.2s;
+	}
+
+	.cap:hover .cap__name {
+		color: var(--text-primary);
+	}
+
+	.cap__stack {
+		text-align: right;
+	}
+
+	/* About */
+	.about {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: 2.5rem var(--gutter);
+		padding-top: 1.5rem;
+	}
+
+	.about__aside {
+		grid-column: span 5;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1.5rem;
+	}
+
+	.about__lead {
+		max-width: 24ch;
+		font-size: 1.125rem;
+	}
+
+	.about__links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 1.5rem;
+	}
+
+	.about__main {
+		grid-column: span 7;
+	}
+
+	.about__statement {
+		max-width: 36ch;
+		font-size: 2.25rem;
+		line-height: 1.12;
+		letter-spacing: -0.02em;
+	}
+
+	.about__rule {
+		margin-top: 3.5rem;
+	}
+
+	.about__facts {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 1.5rem var(--gutter);
+		margin: 0;
+		padding-top: 0.875rem;
+	}
+
+	/* Experience, education, certifications: tag on 5 columns, rows on 7. */
+	.timeline {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: 1.25rem var(--gutter);
+		padding-top: 5rem;
+	}
+
+	.about + .timeline {
+		padding-top: 7.5rem;
+	}
+
+	.timeline .tag {
+		grid-column: span 5;
+		justify-self: start;
+		align-self: start;
+	}
+
+	.timeline__list {
+		grid-column: span 7;
+	}
+
+	.timeline__list ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.timeline__row {
+		display: grid;
+		grid-template-areas: "when org what where";
+		grid-template-columns: 9.5rem minmax(0, 1fr) minmax(0, 1.2fr) 5.5rem;
+		gap: 0.25rem var(--gutter);
+		padding: 0.875rem 0;
+		font-size: 1.125rem;
+		letter-spacing: -0.01em;
+	}
+
+	.timeline__when {
+		grid-area: when;
+	}
+
+	.timeline__org {
+		grid-area: org;
+	}
+
+	.timeline__what {
+		grid-area: what;
+	}
+
+	.timeline__where {
+		grid-area: where;
+		text-align: right;
+	}
+
+	.arrow-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		padding: 0.75rem 0;
+	}
+
+	.arrow-link--plain {
+		padding: 0;
+		text-underline-offset: 0.2em;
+	}
+
+	/* Footer */
+	.footer {
+		padding: 10rem var(--gutter) var(--gutter);
+		overflow: hidden;
+	}
+
+	.footer__cta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 1.5rem;
+		margin-top: 2.5rem;
+	}
+
+	.footer__rule {
+		margin-top: 8rem;
+	}
+
+	.footer__cols {
+		display: grid;
+		grid-template-columns: 2fr 1fr 1fr 1fr;
+		gap: 1.75rem var(--gutter);
+		padding-top: 1.25rem;
+		font-size: 0.875rem;
+	}
+
+	.footer__label {
+		margin-bottom: 0.5rem;
+		font-weight: 500;
+	}
+
+	.footer__cols a {
+		text-decoration: none;
+	}
+
+	.footer__socials {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.375rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.footer__social-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		transition: opacity 0.2s;
+	}
+
+	.footer__social-link:hover {
+		opacity: 0.6;
+	}
+
+	/* Sized so the full name spans the page on one line: the set name is ~9 ems wide. */
+	.footer__mark {
+		margin-top: 5rem;
+		font-family: var(--font-display);
+		font-size: calc((100vw - 2 * var(--gutter)) / 9.25);
+		font-weight: 800;
+		line-height: 0.8;
+		letter-spacing: -0.06em;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.footer__base {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: var(--gutter);
+		margin-top: 0.75rem;
+		font-size: 0.875rem;
+	}
+
+	@media (max-width: 1100px) {
+		.header__status {
+			display: none;
+		}
+
+		.feature__stats,
+		.feature__audit-list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 767px) {
+		.header__status,
+		.header__divider,
+		.header__links a span,
+		.cap__index,
+		.cap__stack {
+			display: none;
+		}
+
+		.header {
+			display: flex;
+			justify-content: space-between;
+			padding: 0.75rem var(--gutter);
+		}
+
+		.header__logo {
+			font-size: 1.125rem;
+			white-space: normal;
+		}
+
+		.header__nav {
+			justify-content: flex-end;
+			gap: 0;
+			font-size: 0.875rem;
+		}
+
+		.header__actions {
+			gap: 0.875rem;
+		}
+
+		.header__links {
+			gap: 1rem;
+		}
+
+		.intro,
+		.feature__grid,
+		.more__grid,
+		.about,
+		.timeline {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.intro__text,
+		.intro__media,
+		.feature__aside,
+		.feature__main,
+		.more__aside,
+		.more__list,
+		.about__aside,
+		.about__main,
+		.timeline .tag,
+		.timeline__list {
+			grid-column: 1 / -1;
+		}
+
+		.feature__aside,
+		.more__aside {
+			position: static;
+			padding-right: 0;
+		}
+
+		.feature__meta {
+			max-width: none;
+		}
+
+		.intro__lead,
+		.intro__facts {
+			font-size: 1.125rem;
+		}
+
+		.section {
+			padding-top: 5rem;
+		}
+
+		.feature__title,
+		.feature__what,
+		.feature__stats dd {
+			font-size: 2.25rem;
+		}
+
+		.feature__summary {
+			font-size: 1.25rem;
+		}
+
+		.feature__stats,
+		.about__facts,
+		.footer__cols {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.feature__previews {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1.5rem;
+			margin-top: 2.5rem;
+		}
+
+		.feature__preview,
+		.feature__preview--lead {
+			grid-column: 1 / -1;
+		}
+
+		.feature__highlights {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1.75rem;
+			margin-top: 2.5rem;
+		}
+
+		.feature + .feature {
+			margin-top: 5rem;
+		}
+
+		.feature__divider {
+			margin-bottom: 2rem;
+		}
+
+		.feature__stats-rule {
+			margin-top: 2.5rem;
+		}
+
+		.more {
+			margin-top: 5rem;
+		}
+
+		.more__divider {
+			margin-bottom: 2rem;
+		}
+
+		.more__row {
+			grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+			padding: 1.5rem 0;
+		}
+
+		.cap__row {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.cap__name {
+			font-size: 2rem;
+		}
+
+		.about__statement {
+			font-size: 1.5rem;
+		}
+
+		.timeline,
+		.about + .timeline {
+			padding-top: 3.5rem;
+		}
+
+		.timeline__row {
+			grid-template-areas:
+				"when where"
+				"org org"
+				"what what";
+			grid-template-columns: 1fr auto;
+			font-size: 1rem;
+		}
+
+		.timeline__what {
+			color: var(--text-muted);
+		}
+
+		.footer {
+			padding-top: 6rem;
+		}
+
+		.footer__rule {
+			margin-top: 5rem;
+		}
+
+		.footer__mark {
+			margin-top: 3rem;
+		}
+	}
+</style>

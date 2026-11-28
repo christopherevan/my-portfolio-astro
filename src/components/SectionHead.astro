@@ -10,9 +10,11 @@ const { title, index, tag } = Astro.props;
 ---
 
 <div class="section-head">
-	<div class="mask" data-reveal="mask"><h2 class="h1 is-display">{title}</h2></div>
+	<div class="mask" data-reveal="mask">
+		<h2 class="h1 is-display">{title}</h2>
+	</div>
 	<div class="section-head__meta">
-		<span class="section-head__index">({index})</span>
+		<!-- <span class="section-head__index">({index})</span> -->
 		<span class="tag">{tag}</span>
 	</div>
 </div>

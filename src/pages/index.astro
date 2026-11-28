@@ -9,8 +9,7 @@ import SocialIcon from "../components/SocialIcon.astro";
 import CaseGalleryModal, {
 	type GalleryModalProject,
 } from "../components/CaseGalleryModal.astro";
-import heroSlateImg from "../assets/images/rbp/hero-a-slate.png";
-import heroStoneImg from "../assets/images/rbp/hero-b-stone.png";
+import heroPosterImg from "../assets/images/hero-showreel-poster.png";
 import rbpHome from "../assets/images/rbp/home.png";
 import rbpMobile from "../assets/images/rbp/mobile-mockup.png";
 import rbpCatalogWin from "../assets/images/rbp/catalog-window.png";
@@ -25,16 +24,39 @@ import digitizerWorkspace from "../assets/images/digitizer/workspace-window.png"
 import digitizerAutodetect from "../assets/images/digitizer/autodetect-window.png";
 import digitizerTableImport from "../assets/images/digitizer/table-import-window.png";
 
-const heroLight = await getImage({
-	src: heroStoneImg,
-	width: 2000,
+const heroPoster = await getImage({
+	src: heroPosterImg,
+	width: 1600,
 	format: "webp",
+	quality: 84,
 });
-const heroDark = await getImage({
-	src: heroSlateImg,
-	width: 2000,
-	format: "webp",
-});
+
+const heroChapters = [
+	{
+		title: "Roda Beltindo Perkasa, catalog and ERP",
+		stack: "Laravel · MySQL · Cloudflare",
+		start: 0,
+		end: 4,
+	},
+	{
+		title: "Kinetra Admin, sandboxed ERP demo",
+		stack: "Laravel 13 · Inertia · React · TypeScript",
+		start: 4,
+		end: 8,
+	},
+	{
+		title: "Catalog Digitizer, desktop PDF-to-ERP pipeline",
+		stack: "Python · PySide6 · OpenCV · RapidOCR",
+		start: 8,
+		end: 12,
+	},
+	{
+		title: "Nirwasita, jewelry brand launch",
+		stack: "WordPress · Brand & Web",
+		start: 12,
+		end: 16,
+	},
+];
 
 // Still to fill in: these render as visible [placeholders] until set.
 const contact = {
@@ -66,6 +88,7 @@ type Audit = {
 
 type Feature = {
 	id: string;
+	layout?: "spine" | "ledger" | "stage" | "split";
 	label: string;
 	title: string;
 	what: string;
@@ -214,6 +237,7 @@ const rbp: Feature = {
 
 const koperasi: Feature = {
 	id: "koperasi",
+	layout: "ledger",
 	label: "02 — System takeover",
 	title: "Koperasi IKA Ubaya",
 	what: "Core Ledger & Web",
@@ -247,6 +271,7 @@ const koperasi: Feature = {
 
 const digitizer: Feature = {
 	id: "digitizer",
+	layout: "stage",
 	label: "03 — Desktop ETL tool",
 	title: "Catalog Digitizer",
 	what: "PDF-to-ERP Pipeline",
@@ -304,7 +329,7 @@ const digitizer: Feature = {
 	highlights: [
 		{
 			title: "Layout & 3-tier table engine",
-			text: "Offline OpenCV heuristics detect photos, CAD drawings, text, and tables via a 3-tier cascade — PDF vector rules, morphological grids, and whitespace projection — plus automatic 2-page spread pairing.",
+			text: "Offline OpenCV heuristics detect photos, CAD drawings, text, and tables via a 3-tier cascade: PDF vector rules, morphological grids, and whitespace projection, plus automatic 2-page spread pairing.",
 		},
 		{
 			title: "Font forensics & OCR",
@@ -312,17 +337,18 @@ const digitizer: Feature = {
 		},
 		{
 			title: "Guarded cleanup & local LLM",
-			text: "Deterministic wordfreq glued-word repair paired with an optional offline Ollama processing",
+			text: "Deterministic wordfreq glued-word repair paired with an optional offline Ollama processing.",
 		},
 		{
 			title: "Review queue & EAV export",
-			text: "PySide6 workspace and headless CLI (--auto --process) flag suspect products in a review queue, exporting cropped assets, reference PNGs, and a Laravel-ready import_manifest.json.",
+			text: "PySide6 workspace and headless CLI flag suspect products in a review queue, exporting cropped assets, reference PNGs, and a Laravel-ready import_manifest.json.",
 		},
 	],
 };
 
 const nirwasita: Feature = {
 	id: "nirwasita",
+	layout: "split",
 	label: "04 — Landing page",
 	title: "Nirwasita",
 	what: "Jewelry Brand Launch",
@@ -530,6 +556,12 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 <Layout title="Christopher Evan — Full Stack Developer">
 	<Fragment slot="head">
+		<link
+			rel="preload"
+			as="image"
+			href={heroPoster.src}
+			fetchpriority="high"
+		/>
 		<script is:inline>
 			// Before first paint: the visitor's saved theme, else the system's (scripts/theme.ts).
 			try {
@@ -710,36 +742,68 @@ const pad = (n: number) => String(n).padStart(2, "0");
 					</div>
 				</div>
 
-				<div class="intro__media">
+				<div
+					class="intro__media"
+					data-hero-reel
+					data-hero-chapters={JSON.stringify(heroChapters)}
+				>
 					<figure class="intro__hero">
-						<img
-							class="intro__hero-img intro__hero-img--light"
-							src={heroLight.src}
-							alt="PT. Roda Beltindo Perkasa homepage displayed on a studio monitor"
-							width={heroLight.attributes.width}
-							height={heroLight.attributes.height}
-							fetchpriority="high"
-						/>
-						<img
-							class="intro__hero-img intro__hero-img--dark"
-							src={heroDark.src}
-							alt="PT. Roda Beltindo Perkasa product catalog displayed on a studio monitor"
-							width={heroDark.attributes.width}
-							height={heroDark.attributes.height}
-							decoding="async"
-						/>
-						<span class="tag intro__hero-tag">
-							Featured — since 2023
+						<video
+							class="intro__hero-video"
+							data-hero-video
+							muted
+							loop
+							playsinline
+							preload="auto"
+							poster={heroPoster.src}
+							width="1600"
+							height="1200"
+							aria-label="Selected work showreel: Roda Beltindo Perkasa, Kinetra Admin, Catalog Digitizer, and Nirwasita"
+						>
+							<source
+								src="/videos/hero-showreel.webm"
+								type="video/webm"
+							/>
+							<source
+								src="/videos/hero-showreel.mp4"
+								type="video/mp4"
+							/>
+						</video>
+						<span class="tag intro__hero-tag" data-hero-tag>
+							Selected work — 01 / 04
 						</span>
 					</figure>
-					<div class="mask" data-reveal="mask">
-						<p class="intro__caption">
-							<span>Roda Beltindo Perkasa, catalog and ERP</span>
-							<span class="is-muted">
-								Laravel · MySQL · Cloudflare
-							</span>
-						</p>
+					<div
+						class="intro__reel-bar"
+						role="group"
+						aria-label="Showreel chapters"
+					>
+						{heroChapters.map((ch, i) => (
+							<button
+								class="intro__reel-seg"
+								type="button"
+								data-hero-seg={i}
+								aria-label={`Jump to ${ch.title}`}
+								aria-current={i === 0 ? "true" : "false"}
+							>
+								<span
+									class="intro__reel-track"
+									aria-hidden="true"
+								>
+									<span
+										class="intro__reel-fill"
+										data-hero-seg-fill
+									/>
+								</span>
+							</button>
+						))}
 					</div>
+					<p class="intro__caption">
+						<span data-hero-title>{heroChapters[0].title}</span>
+						<span class="is-muted" data-hero-stack>
+							{heroChapters[0].stack}
+						</span>
+					</p>
 				</div>
 			</section>
 
@@ -750,55 +814,131 @@ const pad = (n: number) => String(n).padStart(2, "0");
 					tag={`Projects`}
 				/>
 
-				{features.map((f, index) => (
-					<article class="feature" aria-labelledby={`${f.id}-title`}>
-						{index > 0 && (
-							<span
-								class="rule feature__divider"
-								data-reveal="line"
-								aria-hidden="true"
-							/>
-						)}
+				{features.map((f, index) => {
+					const layout = f.layout ?? "spine";
+					const showcasePoster = galleryProjects.find(
+						(p) => p.id === f.id,
+					)?.slides[0]?.src;
+					return (
+						<article
+							class={`feature feature--${layout}`}
+							aria-labelledby={`${f.id}-title`}
+						>
+							{index > 0 && (
+								<span
+									class="rule feature__divider"
+									data-reveal="line"
+									aria-hidden="true"
+								/>
+							)}
 
-						<div class="feature__grid">
-							<div class="feature__aside">
-								<span class="tag">{f.label}</span>
-								<div class="feature__heading">
-									<div class="mask" data-reveal="mask">
-										<h3
-											class="feature__title is-display"
-											id={`${f.id}-title`}
-										>
-											{f.title}
-										</h3>
-									</div>
-									<div class="mask" data-reveal="mask">
-										<p class="feature__what is-secondary">
-											{f.what}
+							{layout === "ledger" ? (
+								<>
+									<div class="feature__ledger-head">
+										<div class="feature__ledger-title">
+											<span class="tag">{f.label}</span>
+											<div class="feature__heading">
+												<div
+													class="mask"
+													data-reveal="mask"
+												>
+													<h3
+														class="feature__title is-display"
+														id={`${f.id}-title`}
+													>
+														{f.title}
+													</h3>
+												</div>
+												<div
+													class="mask"
+													data-reveal="mask"
+												>
+													<p class="feature__what is-secondary">
+														{f.what}
+													</p>
+												</div>
+											</div>
+										</div>
+										<p class="feature__summary feature__ledger-summary">
+											{f.summary}
 										</p>
 									</div>
-								</div>
 
-								<dl class="feature__meta">
-									{f.meta.map((m) => (
-										<div>
-											<dt class="is-muted">{m.label}</dt>
-											<dd>{m.value}</dd>
+									<dl class="feature__ledger-meta">
+										{f.meta.map((m) => (
+											<div>
+												<dt class="is-muted">
+													{m.label}
+												</dt>
+												<dd>{m.value}</dd>
+											</div>
+										))}
+									</dl>
+
+									{f.highlights &&
+										f.highlights.length > 0 && (
+											<ol class="feature__highlights feature__highlights--four">
+												{f.highlights.map((h, i) => (
+													<li>
+														<span
+															class="rule feature__item-rule"
+															data-reveal="line"
+															aria-hidden="true"
+														/>
+														<p class="feature__highlight-title">
+															<span class="is-muted">
+																{pad(i + 1)}
+															</span>
+															{h.title}
+														</p>
+														<p class="is-muted">
+															{h.text}
+														</p>
+													</li>
+												))}
+											</ol>
+										)}
+								</>
+							) : layout === "stage" ? (
+								<>
+									<div class="feature__stage-head">
+										<div class="feature__stage-title">
+											<span class="tag">{f.label}</span>
+											<div class="feature__heading">
+												<div
+													class="mask"
+													data-reveal="mask"
+												>
+													<h3
+														class="feature__title is-display"
+														id={`${f.id}-title`}
+													>
+														{f.title}
+													</h3>
+												</div>
+												<div
+													class="mask"
+													data-reveal="mask"
+												>
+													<p class="feature__what is-secondary">
+														{f.what}
+													</p>
+												</div>
+											</div>
 										</div>
-									))}
-									{f.links?.map((link) => (
-										<div>
-											<dt class="is-muted">
-												{link.label}
-											</dt>
-											<dd>
+
+										<div class="feature__stage-actions">
+											{f.links?.map((link) => (
 												<a
-													class="arrow-link arrow-link--plain"
+													class="arrow-link arrow-link--plain feature__stage-link"
 													href={link.href}
 													target="_blank"
 													rel="noopener"
 												>
-													{link.text}
+													<span class="is-muted">
+														{link.label}
+													</span>
+													<span>{link.text}</span>
 													<svg
 														aria-hidden="true"
 														width="10"
@@ -811,182 +951,207 @@ const pad = (n: number) => String(n).padStart(2, "0");
 														<path d="M2 8L8 2M3.5 2H8V6.5" />
 													</svg>
 												</a>
-											</dd>
-										</div>
-									))}
-								</dl>
-
-								{f.gallery && f.gallery.length > 0 && (
-									<button
-										class="button feature__gallery-btn"
-										type="button"
-										data-gallery-open={f.id}
-										data-gallery-index="0"
-									>
-										<span>View screens</span>
-										<svg
-											aria-hidden="true"
-											width="10"
-											height="10"
-											viewBox="0 0 10 10"
-											fill="none"
-											stroke="currentColor"
-											stroke-width="1.3"
-										>
-											<path d="M2 8L8 2M3.5 2H8V6.5" />
-										</svg>
-									</button>
-								)}
-							</div>
-
-							<div class="feature__main">
-								<p class="feature__summary">{f.summary}</p>
-
-								{f.stats && f.stats.length > 0 && (
-									<>
-										<span
-											class="rule feature__stats-rule"
-											data-reveal="line"
-											aria-hidden="true"
-										/>
-										<dl class="feature__stats">
-											{f.stats.map((s) => (
-												<div>
-													<dt class="is-muted">
-														{s.label}
-													</dt>
-													<dd
-														class="mask"
-														data-reveal="mask"
-													>
-														<span class="is-display">
-															{s.value}
-														</span>
-													</dd>
-												</div>
 											))}
-										</dl>
-									</>
-								)}
-
-								{f.audit && (
-									<div class="feature__audit">
-										<span
-											class="rule feature__item-rule"
-											data-reveal="line"
-											aria-hidden="true"
-										/>
-										<div class="feature__audit-head">
-											<span class="feature__audit-label is-muted">
-												<span
-													class="feature__audit-dot"
-													aria-hidden="true"
-												/>
-												{f.audit.label}
-											</span>
-											<a
-												class="arrow-link arrow-link--plain feature__audit-link is-muted"
-												href={f.audit.href}
-												target="_blank"
-												rel="noopener"
-											>
-												{f.audit.linkText}
-												<svg
-													aria-hidden="true"
-													width="10"
-													height="10"
-													viewBox="0 0 10 10"
-													fill="none"
-													stroke="currentColor"
-													stroke-width="1.3"
-												>
-													<path d="M2 8L8 2M3.5 2H8V6.5" />
-												</svg>
-											</a>
+											{f.gallery &&
+												f.gallery.length > 0 && (
+													<button
+														class="button feature__gallery-btn"
+														type="button"
+														data-gallery-open={f.id}
+														data-gallery-index="0"
+													>
+														<span>
+															View screens
+														</span>
+														<svg
+															aria-hidden="true"
+															width="10"
+															height="10"
+															viewBox="0 0 10 10"
+															fill="none"
+															stroke="currentColor"
+															stroke-width="1.3"
+														>
+															<path d="M2 8L8 2M3.5 2H8V6.5" />
+														</svg>
+													</button>
+												)}
 										</div>
-										<ul class="feature__audit-list">
-											{f.audit.scores.map((item) => {
-												const offset =
-													RING_C *
-													(1 - item.score / 100);
-												return (
-													<li class="feature__score">
+									</div>
+
+									<div class="feature__stage-body">
+										<div class="feature__stage-media">
+											{f.showcase && (
+												<button
+													class="feature__showcase feature__showcase--flush"
+													type="button"
+													data-gallery-open={f.id}
+													data-gallery-index="0"
+													aria-label={`Open ${f.title} gallery`}
+												>
+													<span
+														class:list={[
+															"feature__preview-media",
+															"feature__showcase-media",
+															{
+																"feature__showcase-media--wide":
+																	f.showcase
+																		.aspect ===
+																	"16/10",
+															},
+														]}
+														data-reveal="image"
+													>
+														{f.showcase.video ? (
+															<video
+																class="feature__preview-video"
+																muted
+																loop
+																playsinline
+																preload="metadata"
+																poster={
+																	showcasePoster
+																}
+																width={
+																	f.showcase
+																		.src
+																		.width
+																}
+																height={
+																	f.showcase
+																		.src
+																		.height
+																}
+																data-preview-video
+																aria-label={
+																	f.showcase
+																		.alt
+																}
+															>
+																{f.showcase
+																	.video
+																	.webm && (
+																	<source
+																		src={
+																			f
+																				.showcase
+																				.video
+																				.webm
+																		}
+																		type="video/webm"
+																	/>
+																)}
+																<source
+																	src={
+																		f
+																			.showcase
+																			.video
+																			.mp4
+																	}
+																	type="video/mp4"
+																/>
+															</video>
+														) : (
+															<Image
+																src={
+																	f.showcase
+																		.src
+																}
+																widths={[
+																	640, 1000,
+																	1600,
+																]}
+																sizes="(max-width: 1024px) 100vw, 66vw"
+																alt={
+																	f.showcase
+																		.alt
+																}
+																loading="lazy"
+															/>
+														)}
+													</span>
+													<span class="feature__preview-bar">
+														<span>
+															{f.showcase.label}
+														</span>
 														<span
-															class="feature__ring"
-															data-reveal="ring"
+															class="feature__preview-cta is-muted"
 															aria-hidden="true"
 														>
+															{f.showcase.video
+																? "Watch"
+																: "View"}
 															<svg
-																width="44"
-																height="44"
-																viewBox="0 0 44 44"
+																width="9"
+																height="9"
+																viewBox="0 0 10 10"
 																fill="none"
+																stroke="currentColor"
+																stroke-width="1.3"
 															>
-																<circle
-																	class="feature__ring-track"
-																	cx="22"
-																	cy="22"
-																	r={RING_R}
-																	stroke-width="1.6"
-																/>
-																<circle
-																	class="feature__ring-arc"
-																	cx="22"
-																	cy="22"
-																	r={RING_R}
-																	stroke-width="1.8"
-																	transform="rotate(-90 22 22)"
-																	style={`--ring-c: ${RING_C.toFixed(2)}; --ring-offset: ${offset.toFixed(2)};`}
-																/>
+																<path d="M2 8L8 2M3.5 2H8V6.5" />
 															</svg>
-															<span class="feature__ring-value">
-																{item.score}
-															</span>
 														</span>
-														<span class="feature__score-label is-muted">
-															<span class="sr-only">
-																{item.score} out
-																of 100 —{" "}
-															</span>
-															{item.label}
-														</span>
-													</li>
-												);
-											})}
-										</ul>
-									</div>
-								)}
-
-								{f.highlights && f.highlights.length > 0 && (
-									<ol class="feature__highlights">
-										{f.highlights.map((h, i) => (
-											<li>
-												<span
-													class="rule feature__item-rule"
-													data-reveal="line"
-													aria-hidden="true"
-												/>
-												<p class="feature__highlight-title">
-													<span class="is-muted">
-														{pad(i + 1)}
 													</span>
-													{h.title}
-												</p>
-												<p class="is-muted">{h.text}</p>
-											</li>
-										))}
-									</ol>
-								)}
+												</button>
+											)}
 
-								{f.showcase &&
-									(() => {
-										const showcasePoster =
-											galleryProjects.find(
-												(p) => p.id === f.id,
-											)?.slides[0]?.src;
-										return (
+											<dl class="feature__stage-meta">
+												{f.meta.map((m) => (
+													<div>
+														<dt class="is-muted">
+															{m.label}
+														</dt>
+														<dd>{m.value}</dd>
+													</div>
+												))}
+											</dl>
+										</div>
+
+										<div class="feature__stage-rail">
+											<p class="feature__summary feature__stage-summary">
+												{f.summary}
+											</p>
+
+											{f.highlights &&
+												f.highlights.length > 0 && (
+													<ol class="feature__highlights feature__highlights--rail">
+														{f.highlights.map(
+															(h, i) => (
+																<li>
+																	<span
+																		class="rule feature__item-rule"
+																		data-reveal="line"
+																		aria-hidden="true"
+																	/>
+																	<p class="feature__highlight-title">
+																		<span class="is-muted">
+																			{pad(
+																				i +
+																					1,
+																			)}
+																		</span>
+																		{
+																			h.title
+																		}
+																	</p>
+																	<p class="is-muted">
+																		{h.text}
+																	</p>
+																</li>
+															),
+														)}
+													</ol>
+												)}
+										</div>
+									</div>
+								</>
+							) : layout === "split" ? (
+								<div class="feature__split-grid">
+									<div class="feature__split-media">
+										{f.showcase && (
 											<button
-												class="feature__showcase"
+												class="feature__showcase feature__showcase--flush"
 												type="button"
 												data-gallery-open={f.id}
 												data-gallery-index="0"
@@ -1005,61 +1170,15 @@ const pad = (n: number) => String(n).padStart(2, "0");
 													]}
 													data-reveal="image"
 												>
-													{f.showcase.video ? (
-														<video
-															class="feature__preview-video"
-															muted
-															loop
-															playsinline
-															preload="metadata"
-															poster={
-																showcasePoster
-															}
-															width={
-																f.showcase.src
-																	.width
-															}
-															height={
-																f.showcase.src
-																	.height
-															}
-															data-preview-video
-															aria-label={
-																f.showcase.alt
-															}
-														>
-															{f.showcase.video
-																.webm && (
-																<source
-																	src={
-																		f
-																			.showcase
-																			.video
-																			.webm
-																	}
-																	type="video/webm"
-																/>
-															)}
-															<source
-																src={
-																	f.showcase
-																		.video
-																		.mp4
-																}
-																type="video/mp4"
-															/>
-														</video>
-													) : (
-														<Image
-															src={f.showcase.src}
-															widths={[
-																640, 1000, 1600,
-															]}
-															sizes="(max-width: 767px) 100vw, 58vw"
-															alt={f.showcase.alt}
-															loading="lazy"
-														/>
-													)}
+													<Image
+														src={f.showcase.src}
+														widths={[
+															640, 1000, 1600,
+														]}
+														sizes="(max-width: 767px) 100vw, 58vw"
+														alt={f.showcase.alt}
+														loading="lazy"
+													/>
 												</span>
 												<span class="feature__preview-bar">
 													<span>
@@ -1069,15 +1188,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 														class="feature__preview-cta is-muted"
 														aria-hidden="true"
 													>
-														{f.showcase.video
-															? "Watch"
-															: "View"}{" "}
-														{f.gallery
-															? pad(
-																	f.gallery
-																		.length,
-																)
-															: ""}
+														View
 														<svg
 															width="9"
 															height="9"
@@ -1091,126 +1202,483 @@ const pad = (n: number) => String(n).padStart(2, "0");
 													</span>
 												</span>
 											</button>
-										);
-									})()}
-							</div>
-						</div>
+										)}
+									</div>
 
-						{f.gallery && f.gallery.length > 0 && !f.showcase && (
-							<div class="feature__previews">
-								{f.gallery.map((slide, i) => {
-									const isLead = Boolean(slide.lead);
-									const modalSlide = galleryProjects.find(
-										(p) => p.id === f.id,
-									)?.slides[i];
-									return (
-										<button
-											class:list={[
-												"feature__preview",
-												{
-													"feature__preview--lead":
-														isLead,
-												},
-											]}
-											type="button"
-											data-gallery-open={f.id}
-											data-gallery-index={i}
-											aria-label={`Open ${f.title} gallery at ${slide.title}`}
-										>
-											<span
-												class="feature__preview-media"
-												data-reveal="image"
+									<div class="feature__split-aside">
+										<span class="tag">{f.label}</span>
+										<div class="feature__heading">
+											<div
+												class="mask"
+												data-reveal="mask"
 											>
-												{slide.video ? (
-													<video
-														class="feature__preview-video"
-														muted
-														loop
-														playsinline
-														preload="metadata"
-														poster={modalSlide?.src}
-														width={slide.src.width}
-														height={
-															slide.src.height
-														}
-														data-preview-video
-														aria-label={`${f.title} — ${slide.title}`}
-													>
-														{slide.video.webm && (
-															<source
-																src={
-																	slide.video
-																		.webm
-																}
-																type="video/webm"
-															/>
-														)}
-														<source
-															src={
-																slide.video.mp4
-															}
-															type="video/mp4"
-														/>
-													</video>
-												) : (
-													<Image
-														src={slide.src}
-														widths={
-															isLead
-																? [
-																		640,
-																		1000,
-																		1440,
-																	]
-																: [
-																		480,
-																		800,
-																		1100,
-																	]
-														}
-														sizes={
-															isLead
-																? "(max-width: 767px) 100vw, 48vw"
-																: "(max-width: 767px) 100vw, 32vw"
-														}
-														alt={`${f.title} — ${slide.title}`}
-														loading="lazy"
-													/>
-												)}
-											</span>
-											<span class="feature__preview-bar">
-												<span>
-													<span class="is-muted">
-														{pad(i + 1)}
-													</span>
-													{slide.title}
-												</span>
-												<span
-													class="feature__preview-cta is-muted"
-													aria-hidden="true"
+												<h3
+													class="feature__title is-display"
+													id={`${f.id}-title`}
 												>
-													{slide.video
-														? "Watch"
-														: "View"}
-													<svg
-														width="9"
-														height="9"
-														viewBox="0 0 10 10"
-														fill="none"
-														stroke="currentColor"
-														stroke-width="1.3"
+													{f.title}
+												</h3>
+											</div>
+											<div
+												class="mask"
+												data-reveal="mask"
+											>
+												<p class="feature__what is-secondary">
+													{f.what}
+												</p>
+											</div>
+										</div>
+
+										<p class="feature__summary feature__split-summary">
+											{f.summary}
+										</p>
+
+										<dl class="feature__meta">
+											{f.meta.map((m) => (
+												<div>
+													<dt class="is-muted">
+														{m.label}
+													</dt>
+													<dd>{m.value}</dd>
+												</div>
+											))}
+										</dl>
+
+										{f.gallery && f.gallery.length > 0 && (
+											<button
+												class="button feature__gallery-btn"
+												type="button"
+												data-gallery-open={f.id}
+												data-gallery-index="0"
+											>
+												<span>View screens</span>
+												<svg
+													aria-hidden="true"
+													width="10"
+													height="10"
+													viewBox="0 0 10 10"
+													fill="none"
+													stroke="currentColor"
+													stroke-width="1.3"
+												>
+													<path d="M2 8L8 2M3.5 2H8V6.5" />
+												</svg>
+											</button>
+										)}
+									</div>
+								</div>
+							) : (
+								<>
+									<div class="feature__grid">
+										<div class="feature__aside">
+											<span class="tag">{f.label}</span>
+											<div class="feature__heading">
+												<div
+													class="mask"
+													data-reveal="mask"
+												>
+													<h3
+														class="feature__title is-display"
+														id={`${f.id}-title`}
 													>
-														<path d="M2 8L8 2M3.5 2H8V6.5" />
-													</svg>
-												</span>
-											</span>
-										</button>
-									);
-								})}
-							</div>
-						)}
-					</article>
-				))}
+														{f.title}
+													</h3>
+												</div>
+												<div
+													class="mask"
+													data-reveal="mask"
+												>
+													<p class="feature__what is-secondary">
+														{f.what}
+													</p>
+												</div>
+											</div>
+
+											<dl class="feature__meta">
+												{f.meta.map((m) => (
+													<div>
+														<dt class="is-muted">
+															{m.label}
+														</dt>
+														<dd>{m.value}</dd>
+													</div>
+												))}
+												{f.links?.map((link) => (
+													<div>
+														<dt class="is-muted">
+															{link.label}
+														</dt>
+														<dd>
+															<a
+																class="arrow-link arrow-link--plain"
+																href={link.href}
+																target="_blank"
+																rel="noopener"
+															>
+																{link.text}
+																<svg
+																	aria-hidden="true"
+																	width="10"
+																	height="10"
+																	viewBox="0 0 10 10"
+																	fill="none"
+																	stroke="currentColor"
+																	stroke-width="1.3"
+																>
+																	<path d="M2 8L8 2M3.5 2H8V6.5" />
+																</svg>
+															</a>
+														</dd>
+													</div>
+												))}
+											</dl>
+
+											{f.gallery &&
+												f.gallery.length > 0 && (
+													<button
+														class="button feature__gallery-btn"
+														type="button"
+														data-gallery-open={f.id}
+														data-gallery-index="0"
+													>
+														<span>
+															View screens
+														</span>
+														<svg
+															aria-hidden="true"
+															width="10"
+															height="10"
+															viewBox="0 0 10 10"
+															fill="none"
+															stroke="currentColor"
+															stroke-width="1.3"
+														>
+															<path d="M2 8L8 2M3.5 2H8V6.5" />
+														</svg>
+													</button>
+												)}
+										</div>
+
+										<div class="feature__main">
+											<p class="feature__summary">
+												{f.summary}
+											</p>
+
+											{f.stats && f.stats.length > 0 && (
+												<>
+													<span
+														class="rule feature__stats-rule"
+														data-reveal="line"
+														aria-hidden="true"
+													/>
+													<dl class="feature__stats">
+														{f.stats.map((s) => (
+															<div>
+																<dt class="is-muted">
+																	{s.label}
+																</dt>
+																<dd
+																	class="mask"
+																	data-reveal="mask"
+																>
+																	<span class="is-display">
+																		{
+																			s.value
+																		}
+																	</span>
+																</dd>
+															</div>
+														))}
+													</dl>
+												</>
+											)}
+
+											{f.audit && (
+												<div class="feature__audit">
+													<span
+														class="rule feature__item-rule"
+														data-reveal="line"
+														aria-hidden="true"
+													/>
+													<div class="feature__audit-head">
+														<span class="feature__audit-label is-muted">
+															<span
+																class="feature__audit-dot"
+																aria-hidden="true"
+															/>
+															{f.audit.label}
+														</span>
+														<a
+															class="arrow-link arrow-link--plain feature__audit-link is-muted"
+															href={f.audit.href}
+															target="_blank"
+															rel="noopener"
+														>
+															{f.audit.linkText}
+															<svg
+																aria-hidden="true"
+																width="10"
+																height="10"
+																viewBox="0 0 10 10"
+																fill="none"
+																stroke="currentColor"
+																stroke-width="1.3"
+															>
+																<path d="M2 8L8 2M3.5 2H8V6.5" />
+															</svg>
+														</a>
+													</div>
+													<ul class="feature__audit-list">
+														{f.audit.scores.map(
+															(item) => {
+																const offset =
+																	RING_C *
+																	(1 -
+																		item.score /
+																			100);
+																return (
+																	<li class="feature__score">
+																		<span
+																			class="feature__ring"
+																			data-reveal="ring"
+																			aria-hidden="true"
+																		>
+																			<svg
+																				width="44"
+																				height="44"
+																				viewBox="0 0 44 44"
+																				fill="none"
+																			>
+																				<circle
+																					class="feature__ring-track"
+																					cx="22"
+																					cy="22"
+																					r={
+																						RING_R
+																					}
+																					stroke-width="1.6"
+																				/>
+																				<circle
+																					class="feature__ring-arc"
+																					cx="22"
+																					cy="22"
+																					r={
+																						RING_R
+																					}
+																					stroke-width="1.8"
+																					transform="rotate(-90 22 22)"
+																					style={`--ring-c: ${RING_C.toFixed(2)}; --ring-offset: ${offset.toFixed(2)};`}
+																				/>
+																			</svg>
+																			<span class="feature__ring-value">
+																				{
+																					item.score
+																				}
+																			</span>
+																		</span>
+																		<span class="feature__score-label is-muted">
+																			<span class="sr-only">
+																				{
+																					item.score
+																				}{" "}
+																				out
+																				of
+																				100
+																				—{" "}
+																			</span>
+																			{
+																				item.label
+																			}
+																		</span>
+																	</li>
+																);
+															},
+														)}
+													</ul>
+												</div>
+											)}
+
+											{f.highlights &&
+												f.highlights.length > 0 && (
+													<ol class="feature__highlights">
+														{f.highlights.map(
+															(h, i) => (
+																<li>
+																	<span
+																		class="rule feature__item-rule"
+																		data-reveal="line"
+																		aria-hidden="true"
+																	/>
+																	<p class="feature__highlight-title">
+																		<span class="is-muted">
+																			{pad(
+																				i +
+																					1,
+																			)}
+																		</span>
+																		{
+																			h.title
+																		}
+																	</p>
+																	<p class="is-muted">
+																		{h.text}
+																	</p>
+																</li>
+															),
+														)}
+													</ol>
+												)}
+										</div>
+									</div>
+
+									{f.gallery &&
+										f.gallery.length > 0 &&
+										!f.showcase && (
+											<div class="feature__previews">
+												{f.gallery.map((slide, i) => {
+													const isLead = Boolean(
+														slide.lead,
+													);
+													const modalSlide =
+														galleryProjects.find(
+															(p) =>
+																p.id === f.id,
+														)?.slides[i];
+													return (
+														<button
+															class:list={[
+																"feature__preview",
+																{
+																	"feature__preview--lead":
+																		isLead,
+																},
+															]}
+															type="button"
+															data-gallery-open={
+																f.id
+															}
+															data-gallery-index={
+																i
+															}
+															aria-label={`Open ${f.title} gallery at ${slide.title}`}
+														>
+															<span
+																class="feature__preview-media"
+																data-reveal="image"
+															>
+																{slide.video ? (
+																	<video
+																		class="feature__preview-video"
+																		muted
+																		loop
+																		playsinline
+																		preload="metadata"
+																		poster={
+																			modalSlide?.src
+																		}
+																		width={
+																			slide
+																				.src
+																				.width
+																		}
+																		height={
+																			slide
+																				.src
+																				.height
+																		}
+																		data-preview-video
+																		aria-label={`${f.title} — ${slide.title}`}
+																	>
+																		{slide
+																			.video
+																			.webm && (
+																			<source
+																				src={
+																					slide
+																						.video
+																						.webm
+																				}
+																				type="video/webm"
+																			/>
+																		)}
+																		<source
+																			src={
+																				slide
+																					.video
+																					.mp4
+																			}
+																			type="video/mp4"
+																		/>
+																	</video>
+																) : (
+																	<Image
+																		src={
+																			slide.src
+																		}
+																		widths={
+																			isLead
+																				? [
+																						640,
+																						1000,
+																						1440,
+																					]
+																				: [
+																						480,
+																						800,
+																						1100,
+																					]
+																		}
+																		sizes={
+																			isLead
+																				? "(max-width: 767px) 100vw, 48vw"
+																				: "(max-width: 767px) 100vw, 32vw"
+																		}
+																		alt={`${f.title} — ${slide.title}`}
+																		loading="lazy"
+																	/>
+																)}
+															</span>
+															<span class="feature__preview-bar">
+																<span>
+																	<span class="is-muted">
+																		{pad(
+																			i +
+																				1,
+																		)}
+																	</span>
+																	{
+																		slide.title
+																	}
+																</span>
+																<span
+																	class="feature__preview-cta is-muted"
+																	aria-hidden="true"
+																>
+																	{slide.video
+																		? "Watch"
+																		: "View"}
+																	<svg
+																		width="9"
+																		height="9"
+																		viewBox="0 0 10 10"
+																		fill="none"
+																		stroke="currentColor"
+																		stroke-width="1.3"
+																	>
+																		<path d="M2 8L8 2M3.5 2H8V6.5" />
+																	</svg>
+																</span>
+															</span>
+														</button>
+													);
+												})}
+											</div>
+										)}
+								</>
+							)}
+						</article>
+					);
+				})}
 
 				<div class="more">
 					<span
@@ -1556,6 +2024,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 <script>
 	import "../scripts/portfolio-intro";
+	import "../scripts/hero-reel";
 	import "../scripts/header";
 	import "../scripts/reveal";
 	import "../scripts/theme";
@@ -1598,6 +2067,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 	/* Same descender room for the big Inter Tight lines (see .mask > .is-display). */
 	.mask > .h2,
+	.mask > .feature__title,
 	.mask > .feature__what,
 	.mask > .cap__name {
 		padding-bottom: 0.12em;
@@ -1902,30 +2372,16 @@ const pad = (n: number) => String(n).padStart(2, "0");
 	.intro__hero {
 		position: relative;
 		margin: 0;
+		background: #d6d3cc;
+		overflow: hidden;
 	}
 
-	.intro__hero-img {
+	.intro__hero-video {
+		display: block;
 		width: 100%;
 		height: auto;
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
-	}
-
-	/* Both variants stay preloaded; swapping is instant so View Transitions wipe cleanly. */
-	.intro__hero-img--dark {
-		position: absolute;
-		inset: 0;
-		height: 100%;
-		opacity: 0;
-		pointer-events: none;
-	}
-
-	:global(html[data-theme="dark"]) .intro__hero-img--light {
-		opacity: 0;
-	}
-
-	:global(html[data-theme="dark"]) .intro__hero-img--dark {
-		opacity: 1;
 	}
 
 	.intro__hero-tag {
@@ -1933,6 +2389,45 @@ const pad = (n: number) => String(n).padStart(2, "0");
 		top: 0.75rem;
 		left: 0.75rem;
 		z-index: 1;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.intro__reel-bar {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 0.375rem;
+		margin-top: 0.375rem;
+	}
+
+	.intro__reel-seg {
+		display: block;
+		padding: 0.375rem 0;
+		border: 0;
+		background: none;
+		cursor: pointer;
+	}
+
+	.intro__reel-track {
+		display: block;
+		width: 100%;
+		height: 1.5px;
+		background: var(--faint);
+		overflow: hidden;
+		transition: background-color 0.2s;
+	}
+
+	.intro__reel-seg:hover .intro__reel-track {
+		background: var(--text-secondary);
+	}
+
+	.intro__reel-fill {
+		display: block;
+		width: 100%;
+		height: 100%;
+		background: var(--text-primary);
+		transform: scaleX(0);
+		transform-origin: left;
+		will-change: transform;
 	}
 
 	.intro__caption {
@@ -1940,7 +2435,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 		flex-wrap: wrap;
 		justify-content: space-between;
 		gap: 0.25rem var(--gutter);
-		margin-top: 0.625rem;
+		margin-top: 0.25rem;
 		font-size: 0.875rem;
 	}
 
@@ -2313,6 +2808,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
 		cursor: pointer;
 	}
 
+	.feature__showcase--flush {
+		margin-top: 0;
+	}
+
 	.feature__highlights + .feature__showcase {
 		margin-top: 2.75rem;
 	}
@@ -2328,6 +2827,173 @@ const pad = (n: number) => String(n).padStart(2, "0");
 	.feature__showcase:hover .feature__preview-media :global(img),
 	.feature__showcase:hover .feature__preview-media video {
 		transform: scale(1.025);
+	}
+
+	/* Layout variant 02 (ledger): wide 6/6 editorial brief + 4-col spec strip + 4-col pillars. */
+	.feature__ledger-head {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		align-items: end;
+		gap: 2rem var(--gutter);
+	}
+
+	.feature__ledger-title {
+		grid-column: span 6;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1.5rem;
+	}
+
+	.feature__ledger-summary {
+		grid-column: span 6;
+		max-width: 54ch;
+		justify-self: end;
+	}
+
+	.feature__ledger-meta {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 1.25rem var(--gutter);
+		margin: 3rem 0 0;
+		padding: 1.125rem 0;
+		border-top: 1px solid var(--faint);
+		border-bottom: 1px solid var(--faint);
+	}
+
+	.feature__ledger-meta dt {
+		font-size: 0.8125rem;
+		font-weight: 500;
+	}
+
+	.feature__ledger-meta dd {
+		margin: 0.375rem 0 0;
+		font-size: 0.9375rem;
+		line-height: 1.35;
+		letter-spacing: -0.01em;
+	}
+
+	.feature__highlights--four {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 2rem var(--gutter);
+		margin-top: 2.75rem;
+	}
+
+	/* Layout variant 03 (stage): full-width header + sticky 8-col media left / 4-col rail right. */
+	.feature__stage-head {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		align-items: end;
+		gap: 1.5rem var(--gutter);
+	}
+
+	.feature__stage-title {
+		grid-column: span 8;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1.5rem;
+	}
+
+	.feature__stage-actions {
+		grid-column: span 4;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 0.875rem 1.25rem;
+	}
+
+	.feature__stage-link {
+		gap: 0.45rem;
+		font-size: 0.875rem;
+		text-decoration: none;
+	}
+
+	.feature__stage-link:hover span:nth-child(2) {
+		text-decoration: underline;
+	}
+
+	.feature__stage-body {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		align-items: start;
+		gap: 2.5rem var(--gutter);
+		margin-top: 2.5rem;
+	}
+
+	.feature__stage-media {
+		grid-column: span 8;
+		position: sticky;
+		top: 5.25rem;
+	}
+
+	.feature__stage-meta {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem var(--gutter);
+		margin: 1.5rem 0 0;
+		padding-top: 1rem;
+		border-top: 1px solid var(--faint);
+	}
+
+	.feature__stage-meta dt {
+		font-size: 0.8125rem;
+		font-weight: 500;
+	}
+
+	.feature__stage-meta dd {
+		margin: 0.25rem 0 0;
+		font-size: 0.9375rem;
+		line-height: 1.35;
+		letter-spacing: -0.01em;
+	}
+
+	.feature__stage-rail {
+		grid-column: span 4;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.feature__stage-summary {
+		font-size: clamp(1.0625rem, 1.2vw, 1.25rem);
+		line-height: 1.42;
+	}
+
+	.feature__highlights--rail {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.75rem;
+		margin-top: 2.25rem;
+	}
+
+	.feature__highlights--rail li > p:last-child {
+		max-width: none;
+	}
+
+	/* Layout variant 04 (split): mirrored 7-col studio showcase left / 5-col story right. */
+	.feature__split-grid {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		align-items: center;
+		gap: 2.5rem var(--gutter);
+	}
+
+	.feature__split-media {
+		grid-column: span 7;
+	}
+
+	.feature__split-aside {
+		grid-column: span 5;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1.5rem;
+		padding-left: clamp(0rem, 2.5vw, 2.5rem);
+	}
+
+	.feature__split-summary {
+		font-size: clamp(1.125rem, 1.35vw, 1.375rem);
+		line-height: 1.38;
 	}
 
 	/* More work: text-only Swiss project index locked to the 5 / 7 editorial spine. */
@@ -2709,6 +3375,33 @@ const pad = (n: number) => String(n).padStart(2, "0");
 		}
 	}
 
+	@media (max-width: 1080px) {
+		.feature__ledger-meta,
+		.feature__highlights--four {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.feature__stage-title,
+		.feature__stage-actions,
+		.feature__stage-media,
+		.feature__stage-rail {
+			grid-column: 1 / -1;
+		}
+
+		.feature__stage-actions {
+			justify-content: flex-start;
+		}
+
+		.feature__stage-media {
+			position: static;
+		}
+
+		.feature__highlights--rail {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 2rem var(--gutter);
+		}
+	}
+
 	@media (max-width: 767px) {
 		.header__status,
 		.header__divider,
@@ -2746,6 +3439,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 		.intro,
 		.feature__grid,
+		.feature__ledger-head,
+		.feature__stage-head,
+		.feature__stage-body,
+		.feature__split-grid,
 		.more__grid,
 		.about,
 		.timeline {
@@ -2756,6 +3453,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
 		.intro__media,
 		.feature__aside,
 		.feature__main,
+		.feature__ledger-title,
+		.feature__ledger-summary,
+		.feature__split-media,
+		.feature__split-aside,
 		.more__aside,
 		.more__list,
 		.about__aside,
@@ -2763,6 +3464,24 @@ const pad = (n: number) => String(n).padStart(2, "0");
 		.timeline .tag,
 		.timeline__list {
 			grid-column: 1 / -1;
+		}
+
+		.feature__ledger-summary {
+			justify-self: start;
+		}
+
+		.feature__ledger-meta,
+		.feature__stage-meta {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.feature__stage-meta > div:last-child:nth-child(odd) {
+			grid-column: 1 / -1;
+		}
+
+		.feature__split-aside {
+			order: -1;
+			padding-left: 0;
 		}
 
 		.feature__aside,
@@ -2778,6 +3497,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
 		.intro__lead,
 		.intro__facts {
 			font-size: 1.125rem;
+		}
+
+		.intro__hero-tag {
+			top: 0.4375rem;
+			left: 0.4375rem;
+			padding: 0.125rem 0.4375rem;
+			font-size: 0.6875rem;
 		}
 
 		.section {

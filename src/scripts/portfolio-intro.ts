@@ -1,5 +1,6 @@
 // Portfolio intro: "CSEVAN.COM" enters at the centre, expands into
-// "CHRISTOPHER EVAN", flies into .header__logo, and reveals the hero content.
+// "CHRISTOPHER EVAN", flies into .header__logo (wrapping into two lines
+// cleanly on narrow mobile viewports), and reveals the hero content.
 import gsap from 'gsap';
 import { CustomEase } from 'gsap/CustomEase';
 import Lenis from 'lenis';
@@ -45,10 +46,14 @@ async function playIntro() {
 	const overlay = $('.name-intro');
 	const bg = $('.name-intro__bg');
 	const word = $('.name-intro__word');
+	const firstPart = $('.name-intro__first');
+	const lastPart = $('.name-intro__last');
 	const adds = gsap.utils.toArray<HTMLElement>('.name-intro__add');
 	const drop = $('.name-intro__drop');
 	const header = $('.header');
 	const logo = $('.header__logo');
+	const logoFirst = $('[data-logo-first]');
+	const logoLast = $('[data-logo-last]');
 	const nav = $('.header__nav');
 	const hero = $('.intro__hero');
 	const head = $('.intro__head');
@@ -57,7 +62,26 @@ async function playIntro() {
 	const info = $('.intro__info');
 	const infoLine = $('.intro__info-line');
 
-	if (!overlay || !bg || !word || !adds.length || !drop || !header || !logo || !nav || !hero || !head || !h1 || !h2 || !info || !infoLine) {
+	if (
+		!overlay ||
+		!bg ||
+		!word ||
+		!firstPart ||
+		!lastPart ||
+		!adds.length ||
+		!drop ||
+		!header ||
+		!logo ||
+		!logoFirst ||
+		!logoLast ||
+		!nav ||
+		!hero ||
+		!head ||
+		!h1 ||
+		!h2 ||
+		!info ||
+		!infoLine
+	) {
 		finish();
 		return;
 	}
@@ -70,7 +94,7 @@ async function playIntro() {
 	window.scrollTo(0, 0);
 
 	// Normalized progress scalars (0..1) so window resizes mid-animation only
-	// refresh the target pixel metrics without restarting or distorting eases.
+	// refresh target pixel metrics without restarting or distorting eases.
 	const state = {
 		enterY: 28,
 		expand: 0, // 0 = "CSEVAN.COM", 1 = "CHRISTOPHER EVAN"
@@ -81,9 +105,12 @@ async function playIntro() {
 	const metrics = {
 		addWidths: adds.map(() => 0),
 		dropWidth: 0,
-		targetX: 0,
-		targetY: 0,
 		targetScale: 1,
+		firstX: 0,
+		firstY: 0,
+		lastX: 0,
+		lastY: 0,
+		wrapArc: 0,
 	};
 
 	function applyWord() {
@@ -92,21 +119,31 @@ async function playIntro() {
 		});
 		drop.style.width = `${metrics.dropWidth * state.drop}px`;
 
-		const x = metrics.targetX * state.move;
-		const y = state.enterY + metrics.targetY * state.move;
-		const scale = 1 + (metrics.targetScale - 1) * state.move;
-		word.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+		word.style.transform = `translate3d(0, ${state.enterY}px, 0)`;
+
+		if (state.move === 0) {
+			firstPart.style.transform = 'none';
+			lastPart.style.transform = 'none';
+		} else {
+			const scale = 1 + (metrics.targetScale - 1) * state.move;
+			const arcY = metrics.wrapArc * Math.sin(Math.PI * state.move);
+			firstPart.style.transform = `translate3d(${metrics.firstX * state.move}px, ${metrics.firstY * state.move}px, 0) scale(${scale})`;
+			lastPart.style.transform = `translate3d(${metrics.lastX * state.move}px, ${metrics.lastY * state.move + arcY}px, 0) scale(${scale})`;
+		}
 	}
 
-	// Synchronously measure live segment widths and the FLIP flight vector from
-	// the centred expanded wordmark to .header__logo (safe during resize; runs
-	// within one task before paint so nothing flickers).
+	// Synchronously measure live segment widths and per-word FLIP vectors from
+	// the centred expanded wordmark to each word in .header__logo. Because
+	// "CHRISTOPHER" and "EVAN" track their own spans, a wrapped 2-line mobile
+	// navbar logo lands just as seamlessly as a single-line desktop logo.
 	function measure() {
-		const prevTransform = word.style.transform;
+		const prevWordTransform = word.style.transform;
 		const prevClip = word.style.clipPath;
 
 		word.style.transform = 'none';
 		word.style.clipPath = 'none';
+		firstPart.style.transform = 'none';
+		lastPart.style.transform = 'none';
 		adds.forEach((el) => {
 			el.style.width = 'auto';
 		});
@@ -116,22 +153,29 @@ async function playIntro() {
 		metrics.dropWidth = drop.getBoundingClientRect().width;
 
 		drop.style.width = '0px';
-		const expandedRect = word.getBoundingClientRect();
-		const logoRect = logo.getBoundingClientRect();
+		const firstExp = firstPart.getBoundingClientRect();
+		const lastExp = lastPart.getBoundingClientRect();
+		const targetFirst = logoFirst.getBoundingClientRect();
+		const targetLast = logoLast.getBoundingClientRect();
 
-		const scaleX = expandedRect.width > 0 ? logoRect.width / expandedRect.width : 1;
-		const scaleY = expandedRect.height > 0 ? logoRect.height / expandedRect.height : 1;
-		metrics.targetScale = Math.min(scaleX, scaleY);
-		metrics.targetX = logoRect.left - expandedRect.left;
-		metrics.targetY = logoRect.top - expandedRect.top;
+		metrics.targetScale = firstExp.width > 0 ? targetFirst.width / firstExp.width : 1;
+		metrics.firstX = targetFirst.left - firstExp.left;
+		metrics.firstY = targetFirst.top - firstExp.top;
+		metrics.lastX = targetLast.left - lastExp.left;
+		metrics.lastY = targetLast.top - lastExp.top;
+		// When .header__logo wraps onto 2 lines, arc "EVAN" gently underneath
+		// "CHRISTOPHER" mid-flight so the two words never collide.
+		const isWrapped = targetLast.top > targetFirst.top + 4;
+		metrics.wrapArc = isWrapped ? firstExp.height * 0.95 : 0;
 
 		word.style.clipPath = prevClip;
-		word.style.transform = prevTransform;
+		word.style.transform = prevWordTransform;
 		applyWord();
 	}
 
 	// 1. Measure initial geometry and set "CSEVAN.COM" waiting just below its clip.
-	word.style.transformOrigin = '0 0';
+	firstPart.style.transformOrigin = '0 0';
+	lastPart.style.transformOrigin = '0 0';
 	gsap.set(addInners, { opacity: 0 });
 	gsap.set(dropInner, { opacity: 1 });
 	gsap.set(word, {
@@ -220,7 +264,7 @@ async function playIntro() {
 		)
 		.to(dropInner, { opacity: 0, duration: 0.35, ease: 'power2.inOut' }, 'expand');
 
-	// Step 3: Glide "CHRISTOPHER EVAN" into the navbar logo and clear the backdrop.
+	// Step 3: Glide "CHRISTOPHER" & "EVAN" into their exact navbar positions.
 	tl.addLabel('move', 'expand+=1.05')
 		.to(
 			state,

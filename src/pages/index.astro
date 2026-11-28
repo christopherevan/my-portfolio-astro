@@ -562,7 +562,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
 	<div class="pf">
 		<header class="header">
 			<a class="header__logo" href="#top">
-				Christopher Evan
+				<span data-logo-first>Christopher</span>{" "}
+				<span data-logo-last>Evan</span>
 			</a>
 			<nav class="header__nav" aria-label="Primary">
 				<span class="header__status">
@@ -1633,6 +1634,11 @@ const pad = (n: number) => String(n).padStart(2, "0");
 		text-transform: uppercase;
 		text-decoration: none;
 		white-space: nowrap;
+	}
+
+	.header__logo span {
+		display: inline-block;
+		line-height: 0.83;
 	}
 
 	.header__nav {
@@ -2720,6 +2726,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 		.header__logo {
 			font-size: 1.125rem;
+			line-height: 1.05;
 			white-space: normal;
 		}
 

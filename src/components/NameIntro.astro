@@ -14,7 +14,7 @@
 <div class="name-intro" aria-hidden="true">
 	<div class="name-intro__bg"></div>
 	<div class="name-intro__word">
-		<span class="name-intro__keep">C</span><span class="name-intro__clip name-intro__add"><span class="name-intro__inner">HRI</span></span><span class="name-intro__keep">S</span><span class="name-intro__clip name-intro__add"><span class="name-intro__inner">{'TOPHER '}</span></span><span class="name-intro__keep">EVAN</span><span class="name-intro__clip name-intro__drop"><span class="name-intro__inner">.COM</span></span>
+		<span class="name-intro__part name-intro__first"><span class="name-intro__keep">C</span><span class="name-intro__clip name-intro__add"><span class="name-intro__inner">HRI</span></span><span class="name-intro__keep">S</span><span class="name-intro__clip name-intro__add"><span class="name-intro__inner">TOPHER</span></span></span><span class="name-intro__clip name-intro__add"><span class="name-intro__inner">{' '}</span></span><span class="name-intro__part name-intro__last"><span class="name-intro__keep">EVAN</span></span><span class="name-intro__clip name-intro__drop"><span class="name-intro__inner">.COM</span></span>
 	</div>
 </div>
 
@@ -54,6 +54,12 @@
 		white-space: nowrap;
 		color: var(--text-primary);
 		opacity: 0;
+		will-change: transform;
+	}
+
+	.name-intro__part {
+		display: inline-flex;
+		align-items: center;
 		will-change: transform;
 	}
 

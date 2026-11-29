@@ -122,9 +122,9 @@ const rbp: Feature = {
 	summary:
 		"A bilingual public catalog of 1,100+ conveyor components and the back office the sales team runs on. I’ve owned it end to end since 2023: requirements, database design, development, deployment, and the ongoing work of keeping it fast and correct.",
 	meta: [
-		{ label: "Role", value: "Full stack developer, part-time" },
+		{ label: "Role", value: "Full stack developer" },
 		{ label: "Period", value: "Nov 2023 — Now" },
-		{ label: "Stack", value: "Laravel 12, MySQL, Meilisearch, Cloudflare" },
+		{ label: "Stack", value: "Laravel, MySQL, Meilisearch, Cloudflare" },
 	],
 	links: [
 		{
@@ -192,9 +192,9 @@ const rbp: Feature = {
 	],
 	stats: [
 		{ value: "1,100+", label: "Products in the catalog" },
-		{ value: "2", label: "Supplier catalogs, one taxonomy" },
-		{ value: "EN / ID", label: "Every public page, both languages" },
-		{ value: "3 yrs", label: "Sole developer, since Nov 2023" },
+		// { value: "2", label: "Supplier catalogs, one taxonomy" },
+		{ value: "EN / ID", label: "Multilingual catalog page" },
+		{ value: "3 yrs experience", label: "Sole developer, since Nov 2023" },
 	],
 	audit: {
 		label: "PageSpeed Insights",
@@ -242,7 +242,7 @@ const koperasi: Feature = {
 	title: "Koperasi IKA Ubaya",
 	what: "Core Ledger & Web",
 	summary:
-		"Took over three systems for Universitas Surabaya’s alumni cooperative ahead of go-live — a Laravel savings-and-loan back office, a WordPress site and blog, and a member SME store. Led the audit, shipped hardening fixes, and handed everything over with documentation and staff training.",
+		"Took over three systems for Universitas Surabaya’s alumni cooperative ahead of go-live. A Laravel savings-and-loan back office, a WordPress site and blog, and a member SME store. Led the audit, shipped hardening fixes, and handed everything over with documentation and staff training.",
 	meta: [
 		{ label: "Role", value: "IT Lead — systems, audit & training" },
 		{ label: "Period", value: "Sep 2026 — Now" },
@@ -409,7 +409,7 @@ const projects: Project[] = [
 		year: "2026",
 		kind: "Hardware & IoT",
 		summary:
-			"Mains current monitor with active load shedding. An ESP32-C3 models breaker heat from a clamp sensor into a self-hosted Go/SQLite dashboard with live SSE charts and Telegram alerts, while a second board controls the AC before a trip.",
+			"Mains current monitor with active load shedding. An ESP32-C3 monitors and models breaker heat from a clamp sensor into a self-hosted Go/SQLite dashboard with live data and Telegram alerts, and another ESP board controls electronic devices before a trip.",
 		stack: [
 			"Go",
 			"SQLite",
@@ -476,7 +476,7 @@ const capabilities = [
 	},
 	{
 		name: "Data & Machine Learning",
-		stack: "Python, Scraping & ETL, TensorFlow, NLP, LLMs",
+		stack: "Python, OpenCV, OCR, Scraping & ETL, TensorFlow, LLMs",
 	},
 	{ name: "IoT & Hardware", stack: "ESP32, Arduino, Sensors, OTA Updates" },
 ];
@@ -501,7 +501,7 @@ const timeline = [
 			{
 				when: "Dec 2023 — Now",
 				org: "PT. Roda Beltindo Perkasa",
-				what: "Part-Time Full Stack Developer",
+				what: "Full Stack Developer",
 				where: "Jakarta",
 			},
 			{
@@ -708,10 +708,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
 					<div class="intro__info">
 						<div class="mask">
 							<p class="intro__lead">
-								I build the business systems companies run on —
-								Laravel back offices, product catalogs and the
-								data underneath, and keep them fast and correct
-								in production.
+								I build the business systems companies run on.
+								Back offices, product catalogs, and the data
+								pipelines underneath — and keep them fast,
+								secure and correct in production.
 							</p>
 						</div>
 						<div class="intro__facts">
@@ -723,13 +723,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
 							</div>
 							<div class="mask">
 								<p class="intro__fact">
-									<span>Focus</span>Laravel, MySQL, business
-									systems
+									<span>Focus</span>Web systems, data
+									pipelines & ops
 								</p>
 							</div>
 							<div class="mask">
 								<p class="intro__fact">
-									<span>Currently</span>Part-time, PT. Roda
+									<span>Currently</span>Full-time, PT. Roda
 									Beltindo Perkasa
 								</p>
 							</div>
@@ -1835,7 +1835,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 					<div class="about__aside">
 						<p class="about__lead">
 							Full stack developer in Surabaya, building business
-							systems with Laravel.
+							systems, data tools, and production infrastructure.
 						</p>
 						<div class="about__links">
 							<a class="link arrow-link" href={contact.github}>
@@ -1874,13 +1874,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
 						<p class="about__statement">
 							I build the software a business actually runs on.{" "}
 							<span class="is-secondary">
-								For three years I’ve been the sole developer
-								behind a distributor’s catalog and back office —
-								gathering requirements, designing the database,
-								shipping, and staying on call for what comes
-								next. I care about data that stays consistent,
-								pages that load fast, and explaining technical
-								decisions in plain language.
+								For three years I’ve owned a distributor’s
+								catalog, back office, and internal data
+								pipelines end to end — and stepped in as IT lead
+								to audit, harden, and hand over a cooperative’s
+								core systems. I care about data that stays
+								consistent, pages that load fast, and explaining
+								technical decisions in plain language.
 							</span>
 						</p>
 						<span

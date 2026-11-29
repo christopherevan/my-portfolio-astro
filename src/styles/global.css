@@ -2,7 +2,7 @@
    stands in for PP Neue Montreal. */
 :root {
 	--text-primary: #000;
-	--text-secondary: #9d9d9d;
+	--text-secondary: #8d8d8d;
 	--surface: #fff;
 	--surface-muted: #f3f3f3;
 	--border: #000;
@@ -136,11 +136,11 @@ html.is-loading .intro__hero {
 
 /* The mask's own padding is in body-size ems, too little for display type. Give big
    Manrope headings room for their descenders in their own ems instead. */
-.mask > .is-display {
+.mask>.is-display {
 	padding-bottom: 0.12em;
 }
 
-.mask > * {
+.mask>* {
 	display: block;
 }
 
@@ -154,11 +154,11 @@ html.is-loading .intro__hero {
 
 /* Scroll reveals (scripts/reveal.ts flags each target with .is-in once it's in view).
    has-reveal is set before first paint unless the visitor prefers reduced motion. */
-html.has-reveal [data-reveal='mask'] > * {
+html.has-reveal [data-reveal='mask']>* {
 	transition: transform 0.9s var(--ease-sharp);
 }
 
-html.has-reveal [data-reveal='mask']:not(.is-in) > * {
+html.has-reveal [data-reveal='mask']:not(.is-in)>* {
 	transform: translateY(calc(100% + 0.25em));
 }
 
